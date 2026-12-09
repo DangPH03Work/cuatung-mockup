@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex, nofollow" />
+  <meta property="og:image" content="assets/img/cua-tung-beach-1280.webp" />
+  <link rel="icon" href="assets/icons/mark.svg" type="image/svg+xml" />
+  <title>Lưu trú, Ẩm thực &amp; Đặc sản – Du lịch xã Cửa Tùng</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/styles.css" />
+</head>
+<body data-page="dich-vu">
+
+  <section class="page-hero">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="index.html">Trang chủ</a><span>›</span><span>Lưu trú, Ẩm thực &amp; Đặc sản</span>
+      </nav>
+      <h1>Ở gần biển, ăn cá trong ngày</h1>
+      <p>Danh bạ lưu trú, quán ăn, trải nghiệm và đặc sản OCOP do Trung tâm Dịch vụ tổng hợp xã Cửa Tùng cập nhật để du khách liên hệ trực tiếp.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="filter-bar">
+        <div class="tabs" id="services-tabs">
+          <button class="tab-btn is-active" data-group="all" type="button">Tất cả</button>
+          <button class="tab-btn" data-group="luu-tru" type="button">Lưu trú</button>
+          <button class="tab-btn" data-group="am-thuc" type="button">Ăn uống</button>
+          <button class="tab-btn" data-group="trai-nghiem" type="button">Trải nghiệm</button>
+          <button class="tab-btn" data-group="ocop" type="button">Đặc sản OCOP</button>
+        </div>
+        <input class="input search-inline" id="services-search" type="search" placeholder="Tìm khách sạn, quán ăn, đặc sản..." />
+      </div>
+
+      <div class="grid-3" id="services-grid"></div>
+    </div>
+  </section>
+
+  <section class="section section--surface">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <div class="eyebrow">Đối chiếu nhanh</div>
+          <h2>Một số cơ sở lưu trú gần bãi biển Cửa Tùng</h2>
+          <p>Thông tin giúp du khách so sánh vị trí, loại phòng và gọi trực tiếp tới cơ sở hoặc qua đầu mối Trung tâm Dịch vụ tổng hợp xã.</p>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Cơ sở lưu trú</th>
+              <th>Khoảng cách / Vị trí</th>
+              <th>Quy mô phòng</th>
+              <th>Giá tham khảo</th>
+              <th>Trạng thái</th>
+              <th>Liên hệ</th>
+            </tr>
+          </thead>
+          <tbody id="compare-stay-body"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/layout.js"></script>
+  <script src="assets/js/pages.js"></script>
+</body>
+</html>

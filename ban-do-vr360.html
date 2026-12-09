@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex, nofollow" />
+  <meta property="og:image" content="assets/img/cua-tung-beach-1280.webp" />
+  <link rel="icon" href="assets/icons/mark.svg" type="image/svg+xml" />
+  <title>Bản đồ &amp; Ảnh 360° – Du lịch xã Cửa Tùng</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <link rel="stylesheet" href="assets/css/styles.css" />
+</head>
+<body data-page="ban-do-vr360">
+
+  <section class="page-hero">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="index.html">Trang chủ</a><span>›</span><span>Bản đồ &amp; Ảnh 360°</span>
+      </nav>
+      <h1>Mọi điểm đến trong 15 km</h1>
+      <p>Chọn từng điểm trên bản đồ để xem khoảng cách, chỉ đường hoặc ngắm toàn cảnh 360° trước chuyến đi.</p>
+    </div>
+  </section>
+
+  <section class="section" id="ban-do">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <div class="eyebrow">Bản đồ du lịch</div>
+          <h2>Vị trí điểm đến &amp; Đường đi</h2>
+          <p>Hồ Xá (QL1A) cách 10–15 km · Đông Hà 30–35 km · Đặc khu Cồn Cỏ 28 km (15 hải lý) · Sân bay Đồng Hới 60–70 km · Huế 100–110 km.</p>
+        </div>
+        <button class="btn btn-basalt no-print" id="ct-print-map-btn" type="button">In / Lưu bản đồ PDF</button>
+      </div>
+
+      <div class="filter-bar no-print">
+        <div class="tabs" id="map-layer-tabs">
+          <button class="tab-btn is-active" data-layer="all" type="button">Tất cả điểm</button>
+          <button class="tab-btn" data-layer="di-tich" type="button">Di tích lịch sử</button>
+          <button class="tab-btn" data-layer="bien-sinh-thai" type="button">Biển &amp; Sinh thái</button>
+          <button class="tab-btn" data-layer="lang-chai" type="button">Làng chài</button>
+          <button class="tab-btn" data-layer="ket-noi" type="button">Kết nối vùng</button>
+        </div>
+        <span class="badge" id="ban-do-pdf">Bản đồ nền OpenStreetMap</span>
+      </div>
+
+      <div class="map-split-grid">
+        <div class="map-shell" id="ct-leaflet-map"></div>
+        <div id="ct-map-points-list" style="display:flex; flex-direction:column; gap:12px; max-height:460px; overflow-y:auto"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--deep" id="vr360">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <div class="eyebrow">Tham quan ảo</div>
+          <h2>Nhìn quanh Cửa Tùng qua ảnh 360°</h2>
+          <p>Kéo chuột hoặc vuốt ngang để quan sát từng cảnh; Địa đạo Vịnh Mốc và Đôi bờ Hiền Lương có liên kết mở thẳng sang Tour 360° của tỉnh Quảng Trị.</p>
+        </div>
+      </div>
+      <div id="vr360-viewer"></div>
+    </div>
+  </section>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/layout.js"></script>
+  <script src="assets/js/pages.js"></script>
+</body>
+</html>

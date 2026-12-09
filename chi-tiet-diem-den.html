@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex, nofollow" />
+  <meta property="og:image" content="assets/img/cua-tung-beach-1280.webp" />
+  <link rel="icon" href="assets/icons/mark.svg" type="image/svg+xml" />
+  <title>Chi tiết điểm đến – Du lịch xã Cửa Tùng</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/styles.css" />
+</head>
+<body data-page="chi-tiet-diem-den">
+
+  <section class="page-hero">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="index.html">Trang chủ</a><span>›</span>
+        <a href="diem-den.html">Điểm đến</a><span>›</span>
+        <span id="detail-breadcrumb-name">Chi tiết</span>
+      </nav>
+      <span class="badge badge--sand" id="detail-cat" style="margin-bottom:10px"></span>
+      <h1 id="detail-title">Đang tải thông tin điểm đến...</h1>
+      <p id="detail-rank"></p>
+    </div>
+  </section>
+
+  <div class="sticky-tabs">
+    <div class="container sticky-tabs__list">
+      <a class="sticky-tabs__item is-active" href="#sec-tong-quan">Tổng quan</a>
+      <a class="sticky-tabs__item" href="#sec-diem-noi-bat">Điểm nổi bật</a>
+      <a class="sticky-tabs__item" href="#sec-hinh-anh">Hình ảnh</a>
+      <a class="sticky-tabs__item" href="#sec-di-chuyen">Đường đi &amp; 360°</a>
+      <a class="sticky-tabs__item" href="#sec-dich-vu">Ăn ở gần đây</a>
+      <a class="sticky-tabs__item" href="#sec-faq">Câu hỏi thường gặp</a>
+    </div>
+  </div>
+
+  <section class="section">
+    <div class="container detail-layout">
+      <div style="display:flex; flex-direction:column; gap:40px">
+        <div class="detail-section" id="sec-tong-quan">
+          <h2 style="margin-bottom:14px">Tổng quan</h2>
+          <div id="sec-tong-quan-body"></div>
+        </div>
+
+        <div class="detail-section" id="sec-diem-noi-bat">
+          <h2 style="margin-bottom:14px">Điểm nổi bật</h2>
+          <div id="sec-diem-noi-bat-body"></div>
+        </div>
+
+        <div class="detail-section" id="sec-hinh-anh">
+          <h2 style="margin-bottom:14px">Hình ảnh thực tế</h2>
+          <div id="sec-hinh-anh-body"></div>
+        </div>
+
+        <div class="detail-section" id="sec-di-chuyen">
+          <h2 style="margin-bottom:14px">Đường đi &amp; Tham quan 360°</h2>
+          <div id="sec-di-chuyen-body"></div>
+        </div>
+
+        <div class="detail-section" id="sec-dich-vu">
+          <h2 style="margin-bottom:14px">Lưu trú và quán ăn gần đây</h2>
+          <div id="sec-dich-vu-body"></div>
+        </div>
+
+        <div class="detail-section" id="sec-faq">
+          <h2 style="margin-bottom:14px">Câu hỏi thường gặp</h2>
+          <div id="sec-faq-body"></div>
+        </div>
+
+        <div id="detail-helpful"></div>
+      </div>
+
+      <aside class="detail-sidebar">
+        <div class="sidebar-box" id="detail-info-box"></div>
+        <div class="sidebar-box">
+          <h4>Trong bài viết</h4>
+          <ul class="toc-list">
+            <li><a href="#sec-tong-quan">Tổng quan</a></li>
+            <li><a href="#sec-diem-noi-bat">Điểm nổi bật</a></li>
+            <li><a href="#sec-hinh-anh">Hình ảnh thực tế</a></li>
+            <li><a href="#sec-di-chuyen">Đường đi &amp; 360°</a></li>
+            <li><a href="#sec-dich-vu">Lưu trú và quán ăn gần đây</a></li>
+            <li><a href="#sec-faq">Câu hỏi thường gặp</a></li>
+          </ul>
+        </div>
+        <div class="sidebar-box" style="background:var(--basalt-soft); border-color:#E5CFA0">
+          <h4 style="color:var(--basalt-dark); margin-bottom:6px">Cần hỗ trợ cho đoàn tham quan?</h4>
+          <p class="muted" style="font-size:0.86rem; margin-bottom:12px">Gọi Trung tâm Dịch vụ tổng hợp xã Cửa Tùng để được hướng dẫn giờ mở cửa và thuyết minh.</p>
+          <a class="btn btn-basalt btn-sm" href="tel:02333823229">Gọi (0233) 3823 229</a>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/layout.js"></script>
+  <script src="assets/js/pages.js"></script>
+</body>
+</html>

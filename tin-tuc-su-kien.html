@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex, nofollow" />
+  <meta property="og:image" content="assets/img/cua-tung-beach-1280.webp" />
+  <link rel="icon" href="assets/icons/mark.svg" type="image/svg+xml" />
+  <title>Tin tức &amp; Lễ hội – Du lịch xã Cửa Tùng</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/styles.css" />
+</head>
+<body data-page="tin-tuc-su-kien">
+
+  <section class="page-hero">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="index.html">Trang chủ</a><span>›</span><span>Tin tức &amp; Lễ hội</span>
+      </nav>
+      <h1>Tin tức, Lịch lễ hội &amp; Thông báo bãi biển</h1>
+      <p>Theo dõi hoạt động du lịch xã Cửa Tùng, lịch lễ hội truyền thống theo dương lịch – âm lịch và cảnh báo thời tiết biển.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <div class="eyebrow">Tin hoạt động</div>
+          <h2>Bản tin du lịch Cửa Tùng</h2>
+        </div>
+      </div>
+      <div class="grid-3" id="news-grid"></div>
+    </div>
+  </section>
+
+  <section class="section section--surface" id="lich-le-hoi">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <div class="eyebrow">Lịch lễ hội thường niên</div>
+          <h2>Sự kiện văn hóa &amp; lễ hội miền biển</h2>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Tên lễ hội / sự kiện</th>
+              <th>Dương lịch</th>
+              <th>Âm lịch</th>
+              <th>Địa điểm</th>
+              <th>Thời gian</th>
+            </tr>
+          </thead>
+          <tbody id="events-table-body"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="thong-bao">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <div class="eyebrow">Thông báo thời tiết &amp; an toàn</div>
+          <h2>Khuyến cáo cho du khách tại điểm đến</h2>
+        </div>
+      </div>
+      <div style="display:flex; flex-direction:column; gap:14px" id="advisories-list"></div>
+    </div>
+  </section>
+
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/layout.js"></script>
+  <script src="assets/js/pages.js"></script>
+</body>
+</html>

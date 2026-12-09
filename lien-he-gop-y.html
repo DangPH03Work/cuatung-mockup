@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex, nofollow" />
+  <meta property="og:image" content="assets/img/cua-tung-beach-1280.webp" />
+  <link rel="icon" href="assets/icons/mark.svg" type="image/svg+xml" />
+  <title>Liên hệ &amp; Góp ý – Du lịch xã Cửa Tùng</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/styles.css" />
+</head>
+<body data-page="lien-he-gop-y">
+
+  <section class="page-hero">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="index.html">Trang chủ</a><span>›</span><span>Liên hệ &amp; Góp ý</span>
+      </nav>
+      <h1>Liên hệ, Góp ý &amp; Tra cứu phản hồi</h1>
+      <p>Kênh tiếp nhận góp ý của du khách và người dân gửi về Trung tâm Dịch vụ tổng hợp xã Cửa Tùng, kèm mã tra cứu tiến độ xử lý.</p>
+    </div>
+  </section>
+
+  <section class="section" id="gop-y">
+    <div class="container grid-2" style="align-items:start">
+      <div class="sidebar-box" style="background:#fff">
+        <div class="eyebrow">Tiếp nhận trực tuyến</div>
+        <h2 style="margin-bottom:8px">Gửi góp ý – Phản ánh</h2>
+        <p class="muted" style="font-size:0.9rem; margin-bottom:18px">Sau khi gửi, hệ thống cấp mã tra cứu để bạn theo dõi kết quả trả lời.</p>
+
+        <form id="fb-form" style="display:flex; flex-direction:column; gap:14px">
+          <div>
+            <label style="display:block; font-weight:600; margin-bottom:4px" for="fb-topic">Chủ đề</label>
+            <select class="select" id="fb-topic">
+              <option value="An toàn bãi tắm">An toàn bãi tắm &amp; thời tiết biển</option>
+              <option value="Danh bạ dịch vụ">Chất lượng dịch vụ &amp; niêm yết giá</option>
+              <option value="Di tích & Môi trường">Vệ sinh môi trường &amp; di tích</option>
+              <option value="Nội dung trang tin">Bổ sung thông tin du lịch</option>
+            </select>
+          </div>
+          <div>
+            <label style="display:block; font-weight:600; margin-bottom:4px" for="fb-subject">Tiêu đề *</label>
+            <input class="input" id="fb-subject" type="text" required placeholder="Tóm tắt ngắn gọn nội dung góp ý..." />
+          </div>
+          <div>
+            <label style="display:block; font-weight:600; margin-bottom:4px" for="fb-content">Nội dung chi tiết *</label>
+            <textarea class="textarea" id="fb-content" rows="4" required placeholder="Mô tả địa điểm, thời gian và đề xuất cụ thể..."></textarea>
+          </div>
+          <div>
+            <label style="display:block; font-weight:600; margin-bottom:4px" for="fb-contact">Điện thoại hoặc Email (không bắt buộc)</label>
+            <input class="input" id="fb-contact" type="text" placeholder="Để trống nếu muốn gửi ẩn danh" />
+          </div>
+          <div>
+            <label style="display:block; font-weight:600; margin-bottom:4px" for="fb-captcha" id="fb-captcha-label">Mã xác thực</label>
+            <input class="input" id="fb-captcha" type="text" required placeholder="Nhập kết quả phép tính..." style="max-width:220px" />
+          </div>
+          <label style="display:flex; gap:10px; align-items:flex-start; font-size:0.86rem; cursor:pointer" id="chinh-sach">
+            <input id="fb-consent" type="checkbox" style="margin-top:4px" />
+            <span>Tôi đồng ý để Trung tâm Dịch vụ tổng hợp xã Cửa Tùng xử lý nội dung góp ý theo Luật Bảo vệ dữ liệu cá nhân 91/2025/QH15 (thông tin người gửi được ẩn danh khi công khai).</span>
+          </label>
+          <button class="btn btn-basalt" type="submit">Gửi góp ý &amp; Nhận mã tra cứu</button>
+        </form>
+        <div id="fb-result" style="margin-top:16px"></div>
+      </div>
+
+      <div style="display:flex; flex-direction:column; gap:20px">
+        <div class="sidebar-box">
+          <div class="eyebrow">Cơ quan tiếp nhận</div>
+          <h3 style="margin-bottom:10px">UBND xã Cửa Tùng, tỉnh Quảng Trị</h3>
+          <p style="font-size:0.92rem; margin-bottom:6px"><strong>Đơn vị vận hành:</strong> Trung tâm Dịch vụ tổng hợp xã Cửa Tùng</p>
+          <p style="font-size:0.92rem; margin-bottom:6px"><strong>Địa chỉ:</strong> Thôn Thạch Hoà, xã Cửa Tùng, tỉnh Quảng Trị</p>
+          <p style="font-size:0.92rem; margin-bottom:6px"><strong>Điện thoại:</strong> <a href="tel:02333823229" style="color:var(--teal); font-weight:700">(0233) 3823 229</a></p>
+          <p style="font-size:0.92rem; margin:0"><strong>Cổng hành chính xã:</strong> <a href="https://cuatung.quangtri.gov.vn/" target="_blank" rel="noopener noreferrer" style="color:var(--teal); font-weight:600">cuatung.quangtri.gov.vn</a></p>
+        </div>
+
+        <div class="sidebar-box" id="tra-cuu" style="background:#fff">
+          <h3 style="margin-bottom:8px">Tra cứu kết quả xử lý</h3>
+          <p class="muted" style="font-size:0.86rem; margin-bottom:10px">Nhập mã đã nhận (ví dụ: <code>CT-2026-0104</code> hoặc <code>CT-2026-0218</code>).</p>
+          <div style="display:flex; gap:8px">
+            <input class="input" id="fb-lookup-code" type="text" placeholder="CT-2026-XXXX" />
+            <button class="btn btn-teal" id="fb-lookup-btn" type="button">Tra cứu</button>
+          </div>
+          <div id="fb-lookup-result" style="margin-top:12px"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--surface section--sm">
+    <div class="container">
+      <h2 style="margin-bottom:16px">Một số góp ý đã phản hồi</h2>
+      <div style="display:flex; flex-direction:column; gap:12px" id="public-replies-list"></div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <div class="eyebrow">Cổng thông tin liên kết</div>
+          <h2>Trang chính thức của tỉnh và xã</h2>
+        </div>
+      </div>
+      <div class="grid-4" id="external-links-grid"></div>
+    </div>
+  </section>
+
+  <section class="section section--surface" id="so-do-trang">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <div class="eyebrow">Sơ đồ trang</div>
+          <h2>Các trang trên Cổng thông tin Du lịch xã Cửa Tùng</h2>
+        </div>
+      </div>
+      <div class="grid-2" id="sitemap-list"></div>
+    </div>
+  </section>
+
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/layout.js"></script>
+  <script src="assets/js/pages.js"></script>
+</body>
+</html>

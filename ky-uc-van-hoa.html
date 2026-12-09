@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex, nofollow" />
+  <meta property="og:image" content="assets/img/cua-tung-beach-1280.webp" />
+  <link rel="icon" href="assets/icons/mark.svg" type="image/svg+xml" />
+  <title>Ký ức &amp; Văn hóa – Du lịch xã Cửa Tùng</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/styles.css" />
+</head>
+<body data-page="ky-uc-van-hoa">
+
+  <section class="page-hero">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="index.html">Trang chủ</a><span>›</span><span>Ký ức &amp; Văn hóa</span>
+      </nav>
+      <h1>Hai mươi năm bên vĩ tuyến 17 và ký ức bốn vùng đất</h1>
+      <p>Ít nơi nào ở Việt Nam mang nhiều lớp ký ức trong một khoảng đất hẹp như bờ Bắc sông Bến Hải và vùng biển Cửa Tùng.</p>
+    </div>
+  </section>
+
+  <section class="section section--surface">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <div class="eyebrow">Dòng thời gian</div>
+          <h2>Những dấu mốc qua từng thời kỳ</h2>
+        </div>
+      </div>
+      <div class="timeline" id="milestones-list"></div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <div class="eyebrow">Tư liệu bốn vùng đất cũ</div>
+          <h2>Những câu chuyện của từng làng ven sông, ven biển</h2>
+        </div>
+      </div>
+
+      <div class="filter-bar">
+        <div class="tabs" id="memory-area-tabs">
+          <button class="tab-btn is-active" data-area="all" type="button">Tất cả bốn vùng</button>
+          <button class="tab-btn" data-area="thị-trấn" type="button">Thị trấn Cửa Tùng cũ</button>
+          <button class="tab-btn" data-area="vinh-giang" type="button">Vĩnh Giang cũ</button>
+          <button class="tab-btn" data-area="hien-thanh" type="button">Hiền Thành cũ</button>
+          <button class="tab-btn" data-area="kim-thach" type="button">Kim Thạch cũ</button>
+        </div>
+        <select class="select" id="memory-type-filter" style="max-width:240px">
+          <option value="all">Tất cả tư liệu</option>
+          <option value="Sử liệu chính thống">Sử liệu chính thống</option>
+          <option value="Ký ức nhân chứng">Ký ức nhân chứng</option>
+        </select>
+      </div>
+
+      <div class="grid-3" id="memories-grid"></div>
+    </div>
+  </section>
+
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/layout.js"></script>
+  <script src="assets/js/pages.js"></script>
+</body>
+</html>
