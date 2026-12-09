@@ -341,21 +341,30 @@
     document.body.appendChild(footer);
 
     function initReveals(root) {
-      const els = (root || document).querySelectorAll(".reveal");
+      const selector = ".reveal, .reveal-fade, .reveal-slide-up, .reveal-blur, .reveal-stagger";
+      const els = Array.from((root || document).querySelectorAll(selector)).filter(function (el) {
+        return !el.dataset.revealBound;
+      });
       if (!els.length) return;
       if (!("IntersectionObserver" in window) || window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-        els.forEach(function (el) { el.classList.add("is-in"); });
+        els.forEach(function (el) {
+          el.dataset.revealBound = "1";
+          el.classList.add("is-in", "reveal-active");
+        });
         return;
       }
       const io = new IntersectionObserver(function (entries) {
         entries.forEach(function (entry) {
           if (entry.isIntersecting) {
-            entry.target.classList.add("is-in");
+            entry.target.classList.add("is-in", "reveal-active");
             io.unobserve(entry.target);
           }
         });
-      }, { rootMargin: "0px 0px -40px 0px", threshold: 0.05 });
-      els.forEach(function (el) { io.observe(el); });
+      }, { rootMargin: "0px 0px -32px 0px", threshold: 0.04 });
+      els.forEach(function (el) {
+        el.dataset.revealBound = "1";
+        io.observe(el);
+      });
     }
 
     window.CT_UTILS = {

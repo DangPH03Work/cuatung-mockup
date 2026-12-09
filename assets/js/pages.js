@@ -19,7 +19,7 @@
         '<div><div class="hw-item__label">Nước biển</div><div class="hw-item__val">' + state.seaTemp + "°C</div></div>" +
         '<div><div class="hw-item__label">Độ cao sóng</div><div class="hw-item__val">' + state.wave + " m · Gió " + state.wind + " km/h</div></div>" +
         '<div><div class="hw-item__label">Bình minh / Hoàng hôn</div><div class="hw-item__val">' + state.sunrise + " / " + state.sunset + "</div></div>" +
-        '<div><div class="hw-item__label">Bãi tắm trung tâm</div><div class="hw-item__val" style="color:#A7F3D0">Cắm phao an toàn</div></div>';
+        '<div><div class="hw-item__label">Bãi tắm trung tâm</div><div class="hw-item__val" style="color:#0E7C53">Cắm phao an toàn</div></div>';
     };
 
     render();
@@ -95,13 +95,64 @@
 
     initWeatherWidget(document.getElementById("home-weather-strip"));
 
-    // Section 3: Bento 6-6 Destinations (1 featured + 4 borderless editorial tiles)
+    // Section 2: 3 Core Value Pillars (cloning bienquynh.vn Section 2)
+    const pillarsEl = document.getElementById("home-pillars");
+    if (pillarsEl) {
+      const pillars = [
+        {
+          iconClass: "bq-pillar-icon--azure",
+          svg: '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="m16.24 7.76-1.8 5.41-5.41 1.8 1.8-5.41z"/></svg>',
+          title: "Biển & Mũi Đá Hoang Sơ",
+          desc: "Vòng cung cát trắng trên nền đất đỏ bazan từ bãi biển Cửa Tùng qua Mũi Si, Mũi Lay tới rừng nguyên sinh Rú Bàu.",
+          tag: "8 điểm tham quan",
+          linkText: "Xem điểm đến →",
+          href: "diem-den.html"
+        },
+        {
+          iconClass: "bq-pillar-icon--deep",
+          svg: '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><line x1="4" y1="22" x2="4" y2="15"/></svg>',
+          title: "Hai Di Tích Đặc Biệt",
+          desc: "Địa đạo Vịnh Mốc dài 2.034 m ba tầng dưới lòng đất và bờ Bắc cầu Hiền Lương bên vĩ tuyến 17 lịch sử.",
+          tag: "Di sản quốc gia",
+          linkText: "Đọc ký ức lịch sử →",
+          href: "ky-uc-van-hoa.html"
+        },
+        {
+          iconClass: "bq-pillar-icon--gold",
+          svg: '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l19-9-9 19-2-8-8-2z"/></svg>',
+          title: "Làng Chài & Đặc Sản",
+          desc: "Chợ cá sớm Vịnh Mốc, mực câu nháy, cá mú kho tiêu và nước mắm nhĩ Tùng Vân OCOP 3 sao làm nghề từ 2002.",
+          tag: "Đánh bắt trong ngày",
+          linkText: "Lưu trú & Ẩm thực →",
+          href: "dich-vu.html"
+        }
+      ];
+      pillarsEl.innerHTML = pillars
+        .map(function (p) {
+          return (
+            '<a class="bq-pillar-card hover-lift touch-feedback" href="' + p.href + '">' +
+            '  <div style="display:flex; flex-direction:column; gap:16px">' +
+            '    <div class="bq-pillar-icon ' + p.iconClass + '">' + p.svg + "</div>" +
+            '    <h3 class="bq-pillar-title"><span>' + U.escapeHtml(p.title) + '</span><span class="bq-pillar-arrow" aria-hidden="true">→</span></h3>' +
+            '    <p class="muted" style="margin:0; font-size:0.93rem">' + U.escapeHtml(p.desc) + "</p>" +
+            "  </div>" +
+            '  <div class="bq-pillar-foot">' +
+            '    <span>' + U.escapeHtml(p.tag) + "</span>" +
+            '    <span style="color:var(--ink)">' + U.escapeHtml(p.linkText) + "</span>" +
+            "  </div>" +
+            "</a>"
+          );
+        })
+        .join("");
+    }
+
+    // Section 4: Bento 6-6 Destinations (matching bienquynh.vn Section 4 + hover-lift)
     const bentoEl = document.getElementById("home-bento-dest");
     if (bentoEl) {
       const feat = D.destinations[0];
       const smalls = [D.destinations[1], D.destinations[3], D.destinations[2], D.destinations[6]];
       bentoEl.innerHTML =
-        '<a class="bento-feature" href="chi-tiet-diem-den.html?slug=' + feat.slug + '">' +
+        '<a class="bento-feature hover-lift touch-feedback" href="chi-tiet-diem-den.html?slug=' + feat.slug + '">' +
         '  <img src="' + feat.image + '" alt="' + U.escapeHtml(feat.name) + '" loading="lazy"/>' +
         '  <div class="bento-feature__overlay"></div>' +
         '  <div class="bento-feature__body">' +
@@ -111,18 +162,18 @@
         '    <span class="btn btn-basalt btn-sm">Khám phá chi tiết →</span>' +
         "  </div>" +
         "</a>" +
-        '<div class="bento-grid-2x2">' +
+        '<div class="bento-grid-2x2 reveal-stagger">' +
         smalls
           .map(function (d) {
             return (
-              '<a class="dest-tile" href="chi-tiet-diem-den.html?slug=' + d.slug + '">' +
+              '<a class="dest-tile hover-lift touch-feedback" href="chi-tiet-diem-den.html?slug=' + d.slug + '">' +
               '  <div class="dest-tile__media">' +
               '    <img src="' + d.image + '" alt="' + U.escapeHtml(d.shortName) + '" loading="lazy"/>' +
               '    <div class="card__floating"><span class="badge badge--dark">' + U.escapeHtml(d.categoryLabel) + "</span></div>" +
               "  </div>" +
-              "  <div>" +
+              '  <div class="dest-tile__body">' +
               "    <h3>" + U.escapeHtml(d.shortName) + "</h3>" +
-              '    <div class="muted" style="font-size:0.83rem; margin-top:3px">' + U.escapeHtml(d.distance) + "</div>" +
+              '    <div class="muted" style="font-size:0.83rem">' + U.escapeHtml(d.distance) + "</div>" +
               "  </div>" +
               "</a>"
             );
@@ -140,7 +191,7 @@
       const playSvg = '<svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 4l15 8-15 8z"/></svg>';
       const renderVideoCard = function (v, isMain) {
         return (
-          '<button class="video-card" data-yt-home="' + v.id + '" type="button" style="' + (isMain ? "height:100%" : "") + '">' +
+          '<button class="video-card hover-lift" data-yt-home="' + v.id + '" type="button" style="' + (isMain ? "height:100%" : "") + '">' +
           '  <img src="' + v.src + '" alt="' + U.escapeHtml(v.title) + '" loading="lazy"/>' +
           '  <div class="video-card__overlay">' +
           '    <span class="badge badge--dark" style="align-self:flex-start">' + U.escapeHtml(v.author) + "</span>" +
@@ -181,7 +232,7 @@
       itTrack.innerHTML = D.itineraries
         .map(function (it) {
           return (
-            '<article class="card carousel-card">' +
+            '<article class="card carousel-card hover-lift">' +
             '  <div class="card__media">' +
             '    <img src="' + it.image + '" alt="' + U.escapeHtml(it.title) + '" loading="lazy"/>' +
             '    <div class="card__floating"><span class="badge badge--dark">' + U.escapeHtml(it.duration) + "</span></div>" +
@@ -263,35 +314,19 @@
         .join("");
     }
 
-    // Section 7a: Stay 5-7 Split (Featured + Hairline list)
+    // Section 6: Stay 7-5 Split (cloning bienquynh.vn Section 5: 3 stacked rows left, featured tall card right)
     const stayEl = document.getElementById("home-stay-split");
     if (stayEl) {
       const stays = D.services.filter(function (s) { return s.group === "luu-tru"; });
       const topStay = stays[1] || stays[0];
       const listStays = stays.filter(function (s) { return s.id !== topStay.id; }).slice(0, 3);
       stayEl.innerHTML =
-        '<article class="card">' +
-        '  <div class="card__media">' +
-        '    <img src="' + topStay.image + '" alt="' + U.escapeHtml(topStay.name) + '" loading="lazy"/>' +
-        '    <div class="card__floating"><span class="badge badge--dark">' + U.escapeHtml(topStay.status) + "</span></div>" +
-        "  </div>" +
-        '  <div class="card__body">' +
-        '    <span class="muted" style="font-size:0.84rem">' + U.escapeHtml(topStay.area) + "</span>" +
-        '    <h3 style="font-size:1.25rem">' + U.escapeHtml(topStay.name) + "</h3>" +
-        '    <div style="font-weight:700; color:var(--basalt)">' + U.escapeHtml(topStay.priceRef) + "</div>" +
-        '    <p class="card__desc">' + U.escapeHtml(topStay.capacity + ". " + topStay.amenities) + "</p>" +
-        '    <div class="card__foot">' +
-        (topStay.mapUrl ? '<a class="btn btn-teal btn-sm" href="' + topStay.mapUrl + '" target="_blank" rel="noopener noreferrer">Xem trên bản đồ</a>' : "") +
-        '      <a class="btn btn-soft btn-sm" href="tel:' + topStay.phone.replace(/\s+/g, "") + '">Hỗ trợ kết nối</a>' +
-        "    </div>" +
-        "  </div>" +
-        "</article>" +
-        '<div class="stay-list">' +
+        '<div class="bq-stay-stack reveal-stagger">' +
         listStays
           .map(function (s) {
             return (
-              '<article class="stay-line">' +
-              '  <div class="stay-line__img"><img src="' + s.image + '" alt="' + U.escapeHtml(s.name) + '" loading="lazy"/></div>' +
+              '<article class="bq-stay-row hover-lift">' +
+              '  <div class="bq-stay-row__img"><img src="' + s.image + '" alt="' + U.escapeHtml(s.name) + '" loading="lazy"/></div>' +
               '  <div style="flex:1; min-width:0">' +
               '    <div style="display:flex; justify-content:space-between; gap:8px; align-items:center; flex-wrap:wrap">' +
               '      <h3 style="font-size:1.05rem">' + U.escapeHtml(s.name) + "</h3>" +
@@ -307,10 +342,26 @@
             );
           })
           .join("") +
-        "</div>";
+        "</div>" +
+        '<article class="card hover-lift reveal-slide-up">' +
+        '  <div class="card__media" style="aspect-ratio:16/11">' +
+        '    <img src="' + topStay.image + '" alt="' + U.escapeHtml(topStay.name) + '" loading="lazy"/>' +
+        '    <div class="card__floating"><span class="badge badge--dark">' + U.escapeHtml(topStay.status) + "</span></div>" +
+        "  </div>" +
+        '  <div class="card__body">' +
+        '    <span class="muted" style="font-size:0.84rem">' + U.escapeHtml(topStay.area) + "</span>" +
+        '    <h3 style="font-size:1.3rem">' + U.escapeHtml(topStay.name) + "</h3>" +
+        '    <div style="font-weight:800; color:var(--basalt)">' + U.escapeHtml(topStay.priceRef) + "</div>" +
+        '    <p class="card__desc">' + U.escapeHtml(topStay.capacity + ". " + topStay.amenities) + "</p>" +
+        '    <div class="card__foot">' +
+        (topStay.mapUrl ? '<a class="btn btn-teal btn-sm" href="' + topStay.mapUrl + '" target="_blank" rel="noopener noreferrer">Xem trên bản đồ</a>' : "") +
+        '      <a class="btn btn-soft btn-sm" href="tel:' + topStay.phone.replace(/\s+/g, "") + '">Hỗ trợ kết nối</a>' +
+        "    </div>" +
+        "  </div>" +
+        "</article>";
     }
 
-    // Section 6b: Food 6-6 Split
+    // Section 7: Food 6-6 Split (cloning bienquynh.vn Section 6: reveal-blur photo left + reveal-slide-up right)
     const foodEl = document.getElementById("home-food-split");
     if (foodEl) {
       const foods = [
@@ -320,33 +371,33 @@
         D.services.find(function (s) { return s.id === "sv-tieu-vinh-linh"; })
       ].filter(Boolean);
       foodEl.innerHTML =
-        '<div class="food-hero-img">' +
+        '<div class="food-hero-img reveal-blur">' +
         '  <img src="' + window.CT_IMAGES.braisedGrouper + '" alt="Cá mú kho tiêu và hải sản Cửa Tùng" loading="lazy"/>' +
         '  <div class="food-hero-cap">' +
-        '    <div style="font-size:0.74rem; text-transform:uppercase; letter-spacing:0.1em; color:var(--sand); font-weight:700">Đánh bắt trong ngày</div>' +
-        '    <div style="font-size:1.12rem; font-weight:700; margin-top:4px">Cá mú kho tiêu &amp; Mực câu nháy cửa biển</div>' +
+        '    <div style="font-size:0.74rem; text-transform:uppercase; letter-spacing:0.1em; color:var(--sand); font-weight:800">Đánh bắt trong ngày</div>' +
+        '    <div style="font-size:1.15rem; font-weight:800; margin-top:4px">Cá mú kho tiêu &amp; Mực câu nháy cửa biển</div>' +
         "  </div>" +
         "</div>" +
-        "<div>" +
-        '  <div class="eyebrow">Ẩm thực &amp; Đặc sản địa phương</div>' +
-        '  <h2 style="font-size:clamp(1.6rem, 2.6vw, 2.15rem); margin-bottom:12px">Hương vị biển và đất đỏ bazan</h2>' +
-        '  <p class="muted">Từ mực câu nháy, cháo bột cá đến nước mắm nhĩ Tùng Vân làm nghề từ năm 2002 (OCOP 3 sao) và hồ tiêu trồng trên đất đỏ bazan.</p>' +
+        '<div class="reveal-slide-up">' +
+        '  <span class="bq-pill-eyebrow">Ẩm thực &amp; Đặc sản địa phương</span>' +
+        '  <h2 style="font-size:clamp(1.75rem, 2.9vw, 2.45rem); margin-bottom:14px">Hương vị biển và đất đỏ bazan</h2>' +
+        '  <p class="muted" style="font-size:0.96rem">Từ mực câu nháy, cháo bột cá đến nước mắm nhĩ Tùng Vân làm nghề từ năm 2002 (OCOP 3 sao) và hồ tiêu trồng trên đất đỏ bazan.</p>' +
         '  <div class="food-mini-grid">' +
         foods
           .map(function (f) {
             return (
-              '<a class="food-mini" href="' + (f.mapUrl || "dich-vu.html") + '"' + (f.mapUrl ? ' target="_blank" rel="noopener noreferrer"' : "") + ">" +
+              '<a class="food-mini hover-lift touch-feedback" href="' + (f.mapUrl || "dich-vu.html") + '"' + (f.mapUrl ? ' target="_blank" rel="noopener noreferrer"' : "") + ">" +
               '  <img src="' + f.image + '" alt="' + U.escapeHtml(f.name) + '" loading="lazy"/>' +
               '  <div style="min-width:0">' +
-              '    <div style="font-weight:700; font-size:0.9rem; color:var(--ink)">' + U.escapeHtml(f.name) + "</div>" +
-              '    <div style="font-size:0.8rem; color:var(--basalt); font-weight:600">' + U.escapeHtml(f.priceRef) + "</div>" +
+              '    <div style="font-weight:800; font-size:0.9rem; color:var(--ink)">' + U.escapeHtml(f.name) + "</div>" +
+              '    <div style="font-size:0.8rem; color:var(--teal); font-weight:700">' + U.escapeHtml(f.priceRef) + "</div>" +
               "  </div>" +
               "</a>"
             );
           })
           .join("") +
         "  </div>" +
-        '  <div style="margin-top:24px"><a class="btn btn-basalt" href="dich-vu.html">Xem quán ăn &amp; đặc sản địa phương</a></div>' +
+        '  <div style="margin-top:28px"><a class="bq-cta-pill" href="dich-vu.html"><span>Khám phá ẩm thực &amp; đặc sản</span><span class="bq-cta-pill__arrow" aria-hidden="true">→</span></a></div>' +
         "</div>";
     }
 
@@ -375,7 +426,7 @@
       memoriesGrid.innerHTML = memSample
         .map(function (m) {
           return (
-            '<article class="card">' +
+            '<article class="card hover-lift">' +
             '  <div class="card__media">' +
             '    <img src="' + m.image + '" alt="' + U.escapeHtml(m.title) + '" loading="lazy"/>' +
             '    <div class="card__floating"><span class="badge badge--dark">' + U.escapeHtml(m.areaLabel) + "</span></div>" +
@@ -438,7 +489,7 @@
       newsEventsEl.innerHTML =
         "<div>" +
         (leadNews
-          ? '<article class="card">' +
+          ? '<article class="card hover-lift">' +
             '  <div class="card__media"><img src="' + leadNews.image + '" alt="' + U.escapeHtml(leadNews.title) + '" loading="lazy"/><div class="card__floating"><span class="badge badge--dark">' + U.escapeHtml(leadNews.tag) + "</span></div></div>" +
             '  <div class="card__body">' +
             '    <div class="muted" style="font-size:0.82rem">' + U.escapeHtml(leadNews.date) + "</div>" +
@@ -452,7 +503,7 @@
         otherNews
           .map(function (n) {
             return (
-              '<button class="news-line" data-home-news="' + n.id + '" type="button">' +
+              '<button class="news-line hover-lift" data-home-news="' + n.id + '" type="button">' +
               '  <div class="news-line__img"><img src="' + n.image + '" alt="' + U.escapeHtml(n.title) + '" loading="lazy"/></div>' +
               '  <div style="min-width:0">' +
               '    <div class="muted" style="font-size:0.78rem">' + U.escapeHtml(n.tag + " · " + n.date) + "</div>" +
@@ -509,7 +560,7 @@
       });
     }
 
-    // Section 11a: Editorial Quote Slider (short quotes in Cormorant Garamond)
+    // Section 12: Centered Quote Card (cloning bienquynh.vn Section 10)
     const quoteEl = document.getElementById("home-quote-slider");
     if (quoteEl) {
       const stories = D.storyQuotes || [];
@@ -518,15 +569,18 @@
         const cur = stories[idx];
         if (!cur) return;
         quoteEl.innerHTML =
-          '<div class="quote-editorial">' +
+          '<div class="bq-quote-card">' +
+          '  <span class="bq-quote-glyph" aria-hidden="true">“</span>' +
           '  <button class="quote-arrow quote-arrow--prev" id="q-prev" type="button" aria-label="Câu chuyện trước">←</button>' +
           '  <button class="quote-arrow quote-arrow--next" id="q-next" type="button" aria-label="Câu chuyện sau">→</button>' +
-          '  <p class="quote-text">“' + U.escapeHtml(cur.quote) + '”</p>' +
-          '  <div class="quote-author">' +
-          '    <div class="quote-avatar">' + U.escapeHtml(cur.title.charAt(0)) + "</div>" +
-          "    <div>" +
-          '      <div style="font-weight:700">' + U.escapeHtml(cur.title) + "</div>" +
-          '      <div class="muted" style="font-size:0.84rem">' + U.escapeHtml(cur.meta) + "</div>" +
+          '  <div class="animate-quote-fade">' +
+          '    <p class="quote-text">“' + U.escapeHtml(cur.quote) + '”</p>' +
+          '    <div class="quote-author">' +
+          '      <div class="quote-avatar">' + U.escapeHtml(cur.title.charAt(0)) + "</div>" +
+          "      <div>" +
+          '        <div style="font-weight:800; color:var(--ink)">' + U.escapeHtml(cur.title) + "</div>" +
+          '        <div class="muted" style="font-size:0.84rem">' + U.escapeHtml(cur.meta) + "</div>" +
+          "      </div>" +
           "    </div>" +
           "  </div>" +
           '  <div class="quote-dots">' +
@@ -550,15 +604,16 @@
       renderQuote();
     }
 
-    // Section 11b: Minimal FAQ Accordion
+    // Section 13: Floating Card FAQ Accordion with smooth grid + rotating chevron SVG
+    const chevSvg = '<svg class="accordion-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>';
     const faqWrap = document.getElementById("home-faqs");
     if (faqWrap) {
       faqWrap.innerHTML = D.homeFaqs
         .map(function (f, i) {
           return (
             '<div class="accordion-item ' + (i === 0 ? "is-open" : "") + '">' +
-            '  <button class="accordion-trigger" type="button" aria-expanded="' + (i === 0 ? "true" : "false") + '"><span>' + U.escapeHtml(f.q) + "</span><span>+</span></button>" +
-            '  <div class="accordion-panel">' + U.escapeHtml(f.a) + "</div>" +
+            '  <button class="accordion-trigger" type="button" aria-expanded="' + (i === 0 ? "true" : "false") + '"><span>' + U.escapeHtml(f.q) + "</span>" + chevSvg + "</button>" +
+            '  <div class="accordion-panel-wrap"><div class="accordion-panel-inner"><div class="accordion-panel">' + U.escapeHtml(f.a) + "</div></div></div>" +
             "</div>"
           );
         })
@@ -566,6 +621,7 @@
       U.initAccordions(faqWrap);
     }
 
+    U.initReveals(document);
     U.attachImgFallback(document);
   }
 
@@ -694,14 +750,15 @@
         .join("") +
       "</div>";
 
+    const subChevSvg = '<svg class="accordion-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>';
     document.getElementById("sec-faq-body").innerHTML =
       '<div class="accordion">' +
       d.faqs
         .map(function (f, i) {
           return (
             '<div class="accordion-item ' + (i === 0 ? "is-open" : "") + '">' +
-            '  <button class="accordion-trigger" type="button" aria-expanded="' + (i === 0 ? "true" : "false") + '"><span>' + U.escapeHtml(f.q) + "</span><span>+</span></button>" +
-            '  <div class="accordion-panel">' + U.escapeHtml(f.a) + "</div>" +
+            '  <button class="accordion-trigger" type="button" aria-expanded="' + (i === 0 ? "true" : "false") + '"><span>' + U.escapeHtml(f.q) + "</span>" + subChevSvg + "</button>" +
+            '  <div class="accordion-panel-wrap"><div class="accordion-panel-inner"><div class="accordion-panel">' + U.escapeHtml(f.a) + "</div></div></div>" +
             "</div>"
           );
         })
