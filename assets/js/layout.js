@@ -36,11 +36,11 @@
     encodeURIComponent(
       '<svg xmlns="http://www.w3.org/2000/svg" width="800" height="500" viewBox="0 0 800 500">' +
         '<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1">' +
-        '<stop offset="0%" stop-color="#091E36"/><stop offset="60%" stop-color="#145DA0"/><stop offset="100%" stop-color="#D5AF58"/>' +
+        '<stop offset="0%" stop-color="#071A30"/><stop offset="60%" stop-color="#0284C7"/><stop offset="100%" stop-color="#E0A83B"/>' +
         "</linearGradient></defs>" +
         '<rect width="800" height="500" fill="url(#g)"/>' +
         '<text x="50%" y="48%" dominant-baseline="middle" text-anchor="middle" fill="#FFFFFF" font-family="sans-serif" font-size="26" font-weight="700">Du lịch xã Cửa Tùng</text>' +
-        '<text x="50%" y="56%" dominant-baseline="middle" text-anchor="middle" fill="#E6C77E" font-family="sans-serif" font-size="16">Tỉnh Quảng Trị</text>' +
+        '<text x="50%" y="56%" dominant-baseline="middle" text-anchor="middle" fill="#F2CC6E" font-family="sans-serif" font-size="16">Tỉnh Quảng Trị</text>' +
         "</svg>"
     );
 
@@ -62,7 +62,7 @@
 
     const brandSvg =
       '<svg width="24" height="24" viewBox="0 0 40 40" aria-hidden="true">' +
-      '<circle cx="20" cy="17" r="7.5" fill="#E6C77E"/>' +
+      '<circle cx="20" cy="17" r="7.5" fill="#F2CC6E"/>' +
       '<path d="M4 26.5c4 0 4-2.5 8-2.5s4 2.5 8 2.5 4-2.5 8-2.5 4 2.5 8 2.5" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round"/>' +
       '<path d="M4 32c4 0 4-2.5 8-2.5s4 2.5 8 2.5 4-2.5 8-2.5 4 2.5 8 2.5" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" opacity=".6"/>' +
       "</svg>";
@@ -200,7 +200,7 @@
     lightbox.className = "modal";
     lightbox.id = "ct-lightbox";
     lightbox.innerHTML =
-      '<div class="modal__card" style="width:min(900px,100%); background:#091E36; color:#fff; padding:18px">' +
+      '<div class="modal__card" style="width:min(900px,100%); background:#071A30; color:#fff; padding:18px">' +
       '  <button class="modal__close" type="button" aria-label="Đóng">×</button>' +
       '  <img id="ct-lightbox-img" src="" alt="" style="width:100%; max-height:70vh; object-fit:contain; border-radius:12px; margin-top:6px"/>' +
       '  <p id="ct-lightbox-cap" style="margin:12px 0 0; font-size:0.92rem; color:#EAF2FA"></p>' +

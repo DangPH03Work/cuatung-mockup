@@ -231,6 +231,7 @@
     if (itTrack) {
       itTrack.innerHTML = D.itineraries
         .map(function (it) {
+          const routePreview = (it.steps || []).slice(0, 3).map(function (st) { return st.place; }).join(" → ");
           return (
             '<article class="card carousel-card hover-lift">' +
             '  <div class="card__media">' +
@@ -239,6 +240,7 @@
             "  </div>" +
             '  <div class="card__body">' +
             '    <h3 class="card__title">' + U.escapeHtml(it.title) + "</h3>" +
+            '    <p class="card__desc" style="color:var(--teal-dark); font-weight:600; font-size:0.84rem">' + U.escapeHtml(routePreview) + "</p>" +
             '    <p class="card__desc">' + U.escapeHtml(it.audience) + "</p>" +
             '    <div class="card__foot">' +
             '      <span class="muted" style="font-size:0.82rem">' + U.escapeHtml(it.distance) + "</span>" +
@@ -327,7 +329,7 @@
             return (
               '<article class="bq-stay-row hover-lift">' +
               '  <div class="bq-stay-row__img"><img src="' + s.image + '" alt="' + U.escapeHtml(s.name) + '" loading="lazy"/></div>' +
-              '  <div style="flex:1; min-width:0">' +
+              '  <div class="bq-stay-row__body">' +
               '    <div style="display:flex; justify-content:space-between; gap:8px; align-items:center; flex-wrap:wrap">' +
               '      <h3 style="font-size:1.05rem">' + U.escapeHtml(s.name) + "</h3>" +
               '      <span class="badge badge--' + s.statusTone + '">' + U.escapeHtml(s.status) + "</span>" +
@@ -365,17 +367,17 @@
     const foodEl = document.getElementById("home-food-split");
     if (foodEl) {
       const foods = [
-        D.services.find(function (s) { return s.id === "sv-sky-garden"; }),
         D.services.find(function (s) { return s.id === "sv-nha-hang-eb"; }),
+        D.services.find(function (s) { return s.id === "sv-chao-bot"; }),
         D.services.find(function (s) { return s.id === "sv-nuoc-mam"; }),
         D.services.find(function (s) { return s.id === "sv-tieu-vinh-linh"; })
       ].filter(Boolean);
       foodEl.innerHTML =
         '<div class="food-hero-img reveal-blur">' +
-        '  <img src="' + window.CT_IMAGES.braisedGrouper + '" alt="Cá mú kho tiêu và hải sản Cửa Tùng" loading="lazy"/>' +
+        '  <img src="' + window.CT_IMAGES.foodSeafoodPlatter + '" alt="Mực tươi và hải sản nướng Cửa Tùng" loading="lazy"/>' +
         '  <div class="food-hero-cap">' +
         '    <div style="font-size:0.74rem; text-transform:uppercase; letter-spacing:0.1em; color:var(--sand); font-weight:800">Đánh bắt trong ngày</div>' +
-        '    <div style="font-size:1.15rem; font-weight:800; margin-top:4px">Cá mú kho tiêu &amp; Mực câu nháy cửa biển</div>' +
+        '    <div style="font-size:1.15rem; font-weight:800; margin-top:4px">Mực câu nháy nướng &amp; Cá mú kho tiêu cửa biển</div>' +
         "  </div>" +
         "</div>" +
         '<div class="reveal-slide-up">' +
@@ -458,11 +460,11 @@
       });
     }
 
-    // Section 9: Masonry Photo Grid
+    // Section 9: Masonry Photo Grid (12 distinct photos in 4 balanced columns)
     const masonryEl = document.getElementById("home-masonry");
     if (masonryEl) {
       const photos = D.mediaLibrary.filter(function (m) { return m.kind === "anh"; });
-      const sizes = ["tall", "med", "short", "med", "tall", "short", "med", "short"];
+      const sizes = ["tall", "med", "short", "med", "tall", "short", "med", "tall", "short", "med", "tall", "short"];
       masonryEl.innerHTML = photos
         .map(function (p, i) {
           const sz = sizes[i % sizes.length];
@@ -565,6 +567,7 @@
     if (quoteEl) {
       const stories = D.storyQuotes || [];
       let idx = 0;
+      const starSvg = '<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>';
       const renderQuote = function () {
         const cur = stories[idx];
         if (!cur) return;
@@ -574,6 +577,7 @@
           '  <button class="quote-arrow quote-arrow--prev" id="q-prev" type="button" aria-label="Câu chuyện trước">←</button>' +
           '  <button class="quote-arrow quote-arrow--next" id="q-next" type="button" aria-label="Câu chuyện sau">→</button>' +
           '  <div class="animate-quote-fade">' +
+          '    <div class="quote-stars" aria-label="Tư liệu lịch sử tiêu biểu">' + starSvg + starSvg + starSvg + starSvg + starSvg + "</div>" +
           '    <p class="quote-text">“' + U.escapeHtml(cur.quote) + '”</p>' +
           '    <div class="quote-author">' +
           '      <div class="quote-avatar">' + U.escapeHtml(cur.title.charAt(0)) + "</div>" +
@@ -802,7 +806,7 @@
     const markerBySlug = {};
     const MAP_COLORS = {
       "di-tich": { pin: "#C0392B", ring: "#922B21", badgeClass: "badge--cat-di-tich", bg: "#FDECEC", text: "#9B2226" },
-      "bien-sinh-thai": { pin: "#145DA0", ring: "#0C2D48", badgeClass: "badge--cat-bien-sinh-thai", bg: "#EAF2FA", text: "#0C2D48" },
+      "bien-sinh-thai": { pin: "#0284C7", ring: "#073B5C", badgeClass: "badge--cat-bien-sinh-thai", bg: "#E8F4FD", text: "#073B5C" },
       "lang-chai": { pin: "#D97706", ring: "#B45309", badgeClass: "badge--cat-lang-chai", bg: "#FEF3C7", text: "#92400E" },
       "ket-noi": { pin: "#0E9F6E", ring: "#047857", badgeClass: "badge--cat-ket-noi", bg: "#E7F8F1", text: "#065F46" }
     };
@@ -886,7 +890,7 @@
           '  <div><strong style="color:#0C2D48">' + U.escapeHtml(d.shortName) + "</strong></div>" +
           '  <div style="font-size:12px; color:#54657A; margin:4px 0">' + U.escapeHtml(d.rank) + "</div>" +
           '  <div style="font-size:12px; margin-bottom:8px">' + U.escapeHtml(d.hours) + "</div>" +
-          '  <a href="chi-tiet-diem-den.html?slug=' + d.slug + '" style="color:#145DA0; font-weight:700">Xem chi tiết</a>' +
+          '  <a href="chi-tiet-diem-den.html?slug=' + d.slug + '" style="color:#0284C7; font-weight:700">Xem chi tiết</a>' +
           "</div>"
         );
       });

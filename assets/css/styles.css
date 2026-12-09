@@ -1,18 +1,18 @@
 :root {
-  --teal: #145DA0;
-  --teal-mid: #2E8BC0;
-  --teal-dark: #0C2D48;
-  --teal-soft: #EAF2FA;
-  --basalt: #9C7526;
-  --basalt-dark: #7D5C1B;
-  --basalt-soft: #FAF3E3;
-  --sand: #E6C77E;
-  --gold: #D5AF58;
-  --sand-bg: #F7F4EC;
+  --teal: #0284C7;
+  --teal-mid: #0EA5E9;
+  --teal-dark: #073B5C;
+  --teal-soft: #E8F4FD;
+  --basalt: #A87419;
+  --basalt-dark: #855A0E;
+  --basalt-soft: #FDF6E7;
+  --sand: #F2CC6E;
+  --gold: #E0A83B;
+  --sand-bg: #FCF9F2;
   --bg: #FFFFFF;
-  --surface: #F4F8FC;
-  --deep: #091E36;
-  --deep-end: #103A63;
+  --surface: #F7FAFD;
+  --deep: #071A30;
+  --deep-end: #0D3559;
   --ink: #0F1F33;
   --ink-muted: #54657A;
   --border: rgba(15, 31, 51, 0.12);
@@ -33,7 +33,7 @@
   --shadow-md: 0 18px 44px rgba(9, 30, 54, 0.1);
   --shadow-card-hover: 0 24px 48px rgba(9, 30, 54, 0.13);
   --shadow-lg: 0 28px 64px rgba(9, 30, 54, 0.18);
-  --shadow-button: 0 10px 25px rgba(20, 93, 160, 0.28);
+  --shadow-button: 0 12px 28px rgba(2, 132, 199, 0.3);
   --font-sans: "Be Vietnam Pro", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   --font-display: "Be Vietnam Pro", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   --font-cursive: "Dancing Script", cursive;
@@ -186,7 +186,7 @@ ul, ol { margin: 0; padding-left: 1.25rem; }
 }
 
 /* Sections & Ambient Blobs */
-.section { padding: 108px 0; position: relative; overflow-x: clip; }
+.section { padding: 124px 0; position: relative; overflow-x: clip; }
 .section--sm { padding: 56px 0; position: relative; }
 .section--surface { background: var(--surface); }
 .section--sand { background: var(--sand-bg); }
@@ -401,11 +401,14 @@ ul, ol { margin: 0; padding-left: 1.25rem; }
 .bq-hero__bg {
   position: absolute; inset: 0;
   width: 100%; height: 100%; object-fit: cover;
+  filter: brightness(0.98) saturate(1.12);
   animation: heroZoomIn 1.4s var(--ease-bq) forwards;
 }
 .bq-hero__overlay {
   position: absolute; inset: 0; pointer-events: none;
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0.74) 0%, rgba(244, 248, 252, 0.66) 46%, rgba(255, 255, 255, 0.96) 100%);
+  background:
+    radial-gradient(ellipse 72% 62% at 50% 42%, rgba(255, 255, 255, 0.84) 0%, rgba(255, 255, 255, 0.56) 52%, rgba(255, 255, 255, 0.14) 100%),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.28) 0%, rgba(255, 255, 255, 0.08) 50%, rgba(247, 250, 253, 0.94) 100%);
 }
 .bq-hero__inner {
   position: relative; z-index: 2;
@@ -432,7 +435,7 @@ ul, ol { margin: 0; padding-left: 1.25rem; }
   color: var(--teal);
   font-size: clamp(2.9rem, 6.2vw, 5.2rem);
   line-height: 1.04;
-  text-shadow: 0 2px 18px rgba(255, 255, 255, 0.9);
+  text-shadow: 0 2px 24px rgba(255, 255, 255, 0.95);
 }
 .bq-hero-upper {
   font-family: var(--font-sans);
@@ -517,9 +520,9 @@ ul, ol { margin: 0; padding-left: 1.25rem; }
   transition: transform 0.35s var(--ease-bq);
 }
 .bq-pillar-card:hover .bq-pillar-icon { transform: scale(1.1); }
-.bq-pillar-icon--azure { background: linear-gradient(135deg, #2E8BC0, #145DA0); box-shadow: 0 10px 24px rgba(20, 93, 160, 0.25); }
-.bq-pillar-icon--gold { background: linear-gradient(135deg, #E6C77E, #C49A45); color: var(--deep); box-shadow: 0 10px 24px rgba(213, 175, 88, 0.28); }
-.bq-pillar-icon--deep { background: linear-gradient(135deg, #103A63, #091E36); box-shadow: 0 10px 24px rgba(9, 30, 54, 0.26); }
+.bq-pillar-icon--azure { background: linear-gradient(135deg, #0EA5E9, #0284C7); box-shadow: 0 10px 24px rgba(2, 132, 199, 0.28); }
+.bq-pillar-icon--gold { background: linear-gradient(135deg, #F2CC6E, #E0A83B); color: var(--deep); box-shadow: 0 10px 24px rgba(224, 168, 59, 0.3); }
+.bq-pillar-icon--deep { background: linear-gradient(135deg, #0D3559, #071A30); box-shadow: 0 10px 24px rgba(7, 26, 48, 0.28); }
 .bq-pillar-title {
   display: flex; align-items: center; justify-content: space-between; gap: 10px;
   font-size: 1.24rem; font-weight: 800; color: var(--ink);
@@ -620,13 +623,18 @@ ul, ol { margin: 0; padding-left: 1.25rem; }
 .bq-stay-row {
   background: #FFFFFF; border-radius: var(--radius-card);
   border: 1px solid var(--hairline); box-shadow: var(--shadow-card);
-  padding: 14px; display: flex; align-items: center; gap: 18px;
+  padding: 0; overflow: hidden; min-height: 118px;
+  display: flex; align-items: stretch; gap: 0;
 }
 .bq-stay-row__img {
-  width: 144px; height: 108px; border-radius: 14px; overflow: hidden; flex-shrink: 0;
+  width: 152px; min-height: 118px; overflow: hidden; flex-shrink: 0;
+}
+.bq-stay-row__body {
+  padding: 14px 18px; flex: 1; min-width: 0;
+  display: flex; flex-direction: column; justify-content: center;
 }
 .bq-stay-row__img img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s var(--ease-bq); }
-.bq-stay-row:hover .bq-stay-row__img img { transform: scale(1.05); }
+.bq-stay-row:hover .bq-stay-row__img img { transform: scale(1.06); }
 
 /* Food 6-6 Split (cloning bienquynh.vn Section 6) */
 .food-split {
@@ -763,6 +771,10 @@ ul, ol { margin: 0; padding-left: 1.25rem; }
   font-family: Georgia, serif; font-size: 5rem; line-height: 1;
   color: var(--teal-soft); font-weight: 700; pointer-events: none; user-select: none;
 }
+.quote-stars {
+  display: inline-flex; align-items: center; justify-content: center; gap: 4px;
+  color: var(--gold); margin-bottom: 12px;
+}
 .quote-text {
   font-size: clamp(1.12rem, 1.85vw, 1.45rem);
   font-weight: 600; font-style: italic; line-height: 1.65; color: var(--ink);
@@ -819,8 +831,8 @@ ul, ol { margin: 0; padding-left: 1.25rem; }
 
 /* Dark Gradient Final CTA Banner (cloning bienquynh.vn Section 13) */
 .bq-final-cta {
-  padding: 112px 0;
-  background: linear-gradient(135deg, #091E36 0%, #0C2D48 52%, #103A63 100%);
+  padding: 118px 0;
+  background: linear-gradient(135deg, #071A30 0%, #073B5C 52%, #0D3559 100%);
   position: relative; overflow: hidden; text-align: center; color: #FFFFFF;
 }
 .bq-final-cta h2 {
@@ -839,8 +851,8 @@ ul, ol { margin: 0; padding-left: 1.25rem; }
 }
 .bq-cta-rect:hover { transform: translateY(-2px); }
 .bq-cta-rect--gold {
-  background: linear-gradient(135deg, #D5AF58, #E6C77E); color: var(--deep);
-  box-shadow: 0 12px 28px rgba(213, 175, 88, 0.28);
+  background: linear-gradient(135deg, #E0A83B, #F2CC6E); color: var(--deep);
+  box-shadow: 0 12px 28px rgba(224, 168, 59, 0.3);
 }
 .bq-cta-rect--glass {
   background: rgba(255, 255, 255, 0.08); color: #FFFFFF;
@@ -978,7 +990,7 @@ ul, ol { margin: 0; padding-left: 1.25rem; }
   flex-shrink: 0; vertical-align: middle;
 }
 .badge--cat-di-tich { background: #FDECEC; color: #9B2226; }
-.badge--cat-bien-sinh-thai { background: #EAF2FA; color: #0C2D48; }
+.badge--cat-bien-sinh-thai { background: #E8F4FD; color: #073B5C; }
 .badge--cat-lang-chai { background: #FEF3C7; color: #92400E; }
 .badge--cat-ket-noi { background: #E7F8F1; color: #065F46; }
 .stay-line {
@@ -1082,7 +1094,7 @@ table.data-table { width: 100%; border-collapse: collapse; min-width: 680px; fon
 }
 @media (max-width: 768px) {
   body { padding-bottom: 74px; }
-  .section { padding: 68px 0; }
+  .section { padding: 72px 0; }
   .bq-hero { min-height: 82svh; padding: 48px 0 40px; }
   .bq-quick-bar { border-radius: 20px; width: 100%; justify-content: flex-start; }
   .bq-weather-bar { grid-template-columns: repeat(2, minmax(0, 1fr)); }

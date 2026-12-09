@@ -7,7 +7,7 @@ Bản mockup đa trang tĩnh (HTML5 / CSS3 / JavaScript thuần), sẵn sàng de
 - **Đơn vị quản lý, vận hành:** Trung tâm Dịch vụ tổng hợp xã Cửa Tùng.
 - **Địa giới hành chính (từ 01/7/2025):** Xã Cửa Tùng, tỉnh Quảng Trị (sáp nhập thị trấn Cửa Tùng, xã Vĩnh Giang, xã Hiền Thành và xã Kim Thạch cũ); gọi đúng tên **Đặc khu Cồn Cỏ**.
 - **Hệ thống chuyên mục:** Đầy đủ 10 chuyên mục cấp 1 theo bản thuyết minh dự án.
-- **Tông màu riêng:** Xanh Lam Biển (`#145DA0` / `#0C2D48`) kết hợp Vàng Đồng Champagne (`#D5AF58` / `#E6C77E`) trên nền trắng tinh khiết (`#FFFFFF` / `#F4F8FC`), chiều sâu biển đêm (`#091E36 → #103A63`), font Be Vietnam Pro & Dancing Script.
+- **Tông màu riêng:** Xanh Dương Biển (`#0284C7` / `#073B5C`) kết hợp Vàng Nắng Champagne (`#E0A83B` / `#F2CC6E`) trên nền trắng sáng (`#FFFFFF` / `#F7FAFD`), chiều sâu biển đêm (`#071A30 → #0D3559`), font Be Vietnam Pro & Dancing Script.
 
 ## Cấu trúc thư mục
 - `index.html` – 1. Trang chủ

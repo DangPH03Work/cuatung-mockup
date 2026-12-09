@@ -22,10 +22,19 @@ window.CT_IMAGES = {
   cuaTungFishing: "assets/img/lang-chai-1280.webp",
   vinhMocVillage: "assets/img/lang-chai-vinh-moc-1280.webp",
   braisedGrouper: "assets/img/ca-mu-kho-1280.webp",
-  basketBoat: "https://upload.wikimedia.org/wikipedia/commons/thumb/0/05/Thuy%E1%BB%81n_th%C3%BAng_c%E1%BB%A7a_Vi%E1%BB%87t_Nam.JPG/1280px-Thuy%E1%BB%81n_th%C3%BAng_c%E1%BB%A7a_Vi%E1%BB%87t_Nam.JPG",
-  fishSauce: "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f4/Vietnam_-_Fish_sauce_fermentation_jars.jpg/1280px-Vietnam_-_Fish_sauce_fermentation_jars.jpg",
-  squidSunDried: "https://upload.wikimedia.org/wikipedia/commons/thumb/9/90/Mucmotnang.jpg/1280px-Mucmotnang.jpg",
-  blackPepper: "https://upload.wikimedia.org/wikipedia/commons/thumb/3/31/Black_Pepper_%28Piper_nigrum%29_fruits.jpg/1280px-Black_Pepper_%28Piper_nigrum%29_fruits.jpg"
+  stayRoomOcean: "assets/img/stay-room-ocean.webp",
+  stayResortPool: "assets/img/stay-resort-pool.webp",
+  stayTerrace: "assets/img/stay-terrace.webp",
+  stayHomestay: "assets/img/stay-homestay.webp",
+  foodSeafoodPlatter: "assets/img/food-seafood-platter.webp",
+  foodGrilledSquid: "assets/img/food-grilled-squid.webp",
+  foodBanhCanhCa: "assets/img/food-banh-canh-ca.webp",
+  cuaTungPanorama: "assets/img/cua-tung-panorama.webp",
+  conCoIsland: "assets/img/con-co-island.webp",
+  basketBoat: "assets/img/lang-chai-1280.webp",
+  fishSauce: "assets/img/nuoc-mam-lang-chai.webp",
+  squidSunDried: "assets/img/food-grilled-squid.webp",
+  blackPepper: "assets/img/ho-tieu-dat-do.webp"
 };
 
 window.CT_DATA = {
@@ -318,7 +327,7 @@ window.CT_DATA = {
       hours: "Theo lịch tàu và dự báo thời tiết biển",
       distance: "Cồn Cỏ 28 km · Cửa Việt 15 km · Đông Hà 33 km",
       safetyNote: "Lịch tàu ra Đặc khu Cồn Cỏ phụ thuộc trực tiếp vào cấp gió và sóng biển.",
-      image: window.CT_IMAGES.fishingBoats,
+      image: window.CT_IMAGES.conCoIsland,
       vrSceneId: "vr-cua-tung",
       summary: "Từ xã Cửa Tùng dễ dàng nối tuyến ra Đặc khu Cồn Cỏ, xuống biển Cửa Việt, về Thành cổ Quảng Trị ở phía Nam hoặc ra Phong Nha – Kẻ Bàng phía Bắc.",
       overview: "Nằm trên trục du lịch biển trọng điểm hướng tới Năm Du lịch quốc gia 2027, xã Cửa Tùng đóng vai trò cửa ngõ kết nối tam giác biển Cửa Tùng – Cửa Việt – Đặc khu Cồn Cỏ. Khoảng cách di chuyển thuận tiện: cách Hồ Xá (QL1A) 10–15 km, Đông Hà 30–35 km, sân bay Đồng Hới 60–70 km và Huế 100–110 km.",
@@ -329,7 +338,7 @@ window.CT_DATA = {
       ],
       howToGet: "Di chuyển qua Quốc lộ 1A hoặc tuyến đường ven biển Quảng Trị; khách đi đảo theo dõi lịch tàu xuất bến theo mùa.",
       gallery: [
-        { src: window.CT_IMAGES.cuaTungBeach, caption: "Cửa Tùng trong tam giác du lịch biển Quảng Trị" },
+        { src: window.CT_IMAGES.conCoIsland, caption: "Vùng biển đảo Đặc khu Cồn Cỏ xanh trong" },
         { src: window.CT_IMAGES.fishingBoats, caption: "Cửa biển hướng ra Đặc khu Cồn Cỏ" }
       ],
       faqs: [
@@ -467,7 +476,7 @@ window.CT_DATA = {
       duration: "2–3 ngày",
       audience: "Du khách ngoài tỉnh dịp hè và Năm Du lịch quốc gia 2027",
       distance: "Liên kết 60 km cả đường thủy",
-      image: window.CT_IMAGES.cuaTungBeach,
+      image: window.CT_IMAGES.conCoIsland,
       steps: [
         { time: "Chặng 1", place: "Xã Cửa Tùng (1 ngày)", note: "Trọn cụm Địa đạo Vịnh Mốc – Hiền Lương – Bãi biển Cửa Tùng." },
         { time: "Chặng 2", place: "Đặc khu Cồn Cỏ (1 ngày)", note: "Ra đảo tiền tiêu cách bờ 15 hải lý (28 km), thăm cột cờ đảo và rừng nguyên sinh." },
@@ -506,7 +515,7 @@ window.CT_DATA = {
       phone: "0233 3823 229",
       zalo: "https://zalo.me/02333823229",
       mapUrl: "https://www.google.com/maps/search/?api=1&query=Kh%C3%A1ch%20s%E1%BA%A1n%20Th%C3%A0nh%20Ph%C3%A1t%20C%E1%BB%ADa%20T%C3%B9ng",
-      image: window.CT_IMAGES.fishingBoats
+      image: window.CT_IMAGES.stayResortPool
     },
     {
       id: "sv-eo-bien-xanh",
@@ -522,7 +531,7 @@ window.CT_DATA = {
       phone: "0233 3823 229",
       zalo: "https://zalo.me/02333823229",
       mapUrl: "https://www.google.com/maps/search/?api=1&query=Eo%20Bi%E1%BB%83n%20Xanh%202%20C%E1%BB%ADa%20T%C3%B9ng",
-      image: window.CT_IMAGES.cuaTungBeach
+      image: window.CT_IMAGES.stayRoomOcean
     },
     {
       id: "sv-ks-cua-tung",
@@ -538,7 +547,7 @@ window.CT_DATA = {
       phone: "0233 3823 229",
       zalo: "https://zalo.me/02333823229",
       mapUrl: "https://www.google.com/maps/search/?api=1&query=Kh%C3%A1ch%20s%E1%BA%A1n%20C%E1%BB%ADa%20T%C3%B9ng",
-      image: window.CT_IMAGES.benHaiRiver
+      image: window.CT_IMAGES.stayTerrace
     },
     {
       id: "sv-homestay-vm",
@@ -554,7 +563,7 @@ window.CT_DATA = {
       phone: "0233 3823 229",
       zalo: "https://zalo.me/02333823229",
       mapUrl: "https://www.google.com/maps/search/?api=1&query=V%E1%BB%8Bnh%20M%E1%BB%91c%20C%E1%BB%ADa%20T%C3%B9ng",
-      image: window.CT_IMAGES.vinhMocVillage
+      image: window.CT_IMAGES.stayHomestay
     },
     {
       id: "sv-sky-garden",
@@ -570,7 +579,7 @@ window.CT_DATA = {
       phone: "0233 3823 229",
       zalo: "https://zalo.me/02333823229",
       mapUrl: "https://www.google.com/maps/search/?api=1&query=Sky%20Garden%20C%E1%BB%ADa%20T%C3%B9ng",
-      image: window.CT_IMAGES.braisedGrouper
+      image: window.CT_IMAGES.foodSeafoodPlatter
     },
     {
       id: "sv-nha-hang-eb",
@@ -586,7 +595,7 @@ window.CT_DATA = {
       phone: "0233 3823 229",
       zalo: "https://zalo.me/02333823229",
       mapUrl: "https://www.google.com/maps/search/?api=1&query=Nh%C3%A0%20h%C3%A0ng%20Eo%20Bi%E1%BB%83n%20Xanh%20C%E1%BB%ADa%20T%C3%B9ng",
-      image: window.CT_IMAGES.cuaTungFishing
+      image: window.CT_IMAGES.foodGrilledSquid
     },
     {
       id: "sv-giang-son",
@@ -617,7 +626,7 @@ window.CT_DATA = {
       amenities: "Sợi bột xắt tay nấu cá biển, hành nén thơm nồng",
       phone: "0233 3823 229",
       zalo: "https://zalo.me/02333823229",
-      image: window.CT_IMAGES.cuaSong
+      image: window.CT_IMAGES.foodBanhCanhCa
     },
     {
       id: "sv-trai-nghiem-chai",
@@ -910,6 +919,10 @@ window.CT_DATA = {
     { id: "m-6", kind: "anh", title: "Căn hầm gia đình trong lòng Địa đạo Vịnh Mốc", author: "Tư liệu du lịch Cửa Tùng", right: "Công khai ghi nguồn", src: window.CT_IMAGES.vinhMocRoom, desc: "Không gian sinh hoạt của người dân dưới lòng đất những năm 1965–1972." },
     { id: "m-7", kind: "anh", title: "Làng chài Vịnh Mốc bên bãi đá", author: "Tư liệu du lịch Cửa Tùng", right: "Công khai ghi nguồn", src: window.CT_IMAGES.vinhMocVillage, desc: "Thuyền thúng úp trên bờ đá và nhịp sống buổi sáng của ngư dân." },
     { id: "m-8", kind: "anh", title: "Hoàng hôn trên sông Bến Hải", author: "Tư liệu du lịch Cửa Tùng", right: "Công khai ghi nguồn", src: window.CT_IMAGES.benHaiSunset, desc: "Ánh chiều buông xuống mặt sông lịch sử." },
+    { id: "m-16", kind: "anh", title: "Toàn cảnh bãi cát hình trăng khuyết Cửa Tùng", author: "Wikimedia Commons", right: "Công khai ghi nguồn", src: window.CT_IMAGES.cuaTungPanorama, desc: "Góc nhìn từ mũi đất đỏ bazan xuống bờ cát và thuyền nan Cửa Tùng." },
+    { id: "m-17", kind: "anh", title: "Hải sản nướng tươi sống đánh bắt trong ngày", author: "Wikimedia Commons", right: "Công khai ghi nguồn", src: window.CT_IMAGES.foodSeafoodPlatter, desc: "Mực tươi và cá biển nướng than hồng đặc sản vùng biển Quảng Trị." },
+    { id: "m-18", kind: "anh", title: "Không gian nghỉ dưỡng hướng biển miền Trung", author: "Wikimedia Commons", right: "Công khai ghi nguồn", src: window.CT_IMAGES.stayRoomOcean, desc: "Khu bể bơi và bãi tắm nắng ấm gần khu vực bãi biển." },
+    { id: "m-19", kind: "anh", title: "Cửa địa đạo Vịnh Mốc mở ra Biển Đông", author: "Tư liệu du lịch Cửa Tùng", right: "Công khai ghi nguồn", src: window.CT_IMAGES.vinhMocSeaExit, desc: "Một trong 7 cửa hầm thông gió mở thẳng ra bờ biển Vịnh Mốc." },
     { id: "m-9", kind: "video", title: "Sông Bến Hải, cầu Hiền Lương: vĩ tuyến 17 và khát vọng thống nhất", author: "VNA Media", right: "Nguồn YouTube chính thức", src: "https://i.ytimg.com/vi/819spKESC5w/maxresdefault.jpg", youtubeId: "819spKESC5w", duration: "Phóng sự", desc: "Câu chuyện dòng sông Bến Hải, cây cầu giới tuyến và ngày thống nhất." },
     { id: "m-10", kind: "video", title: "Địa đạo Vịnh Mốc, kỳ tích dưới lòng đất", author: "Ấn tượng VTV", right: "Nguồn YouTube chính thức", src: "https://i.ytimg.com/vi/_Qwm06DToDk/hqdefault.jpg", youtubeId: "_Qwm06DToDk", duration: "Tư liệu", desc: "Công trình làng ngầm kỳ diệu của người dân Vịnh Mốc." },
     { id: "m-11", kind: "video", title: "Quảng Trị điểm đến: chợ cá Cửa Tùng", author: "Truyền hình Quảng Trị", right: "Nguồn YouTube chính thức", src: "https://i.ytimg.com/vi/tJzMPpFT0kE/hqdefault.jpg", youtubeId: "tJzMPpFT0kE", duration: "Điểm đến", desc: "Phiên chợ cá sáng sớm và hải sản tươi ngon tại Cửa Tùng." },
