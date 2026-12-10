@@ -714,6 +714,63 @@ window.CT_DATA = {
     { year: "2026 – 2027", title: "Hướng tới Năm Du lịch quốc gia 2027", desc: "Quảng Trị tiếp nhận cờ đăng cai Năm Du lịch quốc gia 2027, lấy trục Cửa Việt – Cửa Tùng – Đặc khu Cồn Cỏ làm trọng điểm." }
   ],
 
+  historyChapters: [
+    {
+      year: "1954",
+      when: "Tháng 7 · 1954",
+      title: "Một con sông thành giới tuyến",
+      desc: "Hiệp định Genève chọn sông Bến Hải làm giới tuyến quân sự tạm thời, mỗi bờ có vùng phi quân sự rộng 5 km. Cầu Hiền Lương, do Pháp xây năm 1952, dài 178 m, trở thành ranh giới chia cắt hai miền suốt hơn hai thập kỷ.",
+      image: window.CT_IMAGES.benHaiRiver,
+      pos: "50% 50%",
+      alt: "Sông Bến Hải và cầu Hiền Lương nhìn từ bờ Bắc"
+    },
+    {
+      year: "1962",
+      when: "1962",
+      title: "Cuộc đấu bằng cờ, loa và màu sơn",
+      desc: "Kỳ đài bờ Bắc được dựng cao 38,6 m. Hai bờ đấu nhau bằng lá cờ, bằng những dàn loa phóng thanh công suất lớn và cả màu sơn trên hai nửa cây cầu — cuộc đấu bền bỉ kéo dài tới tận ngày đất nước thống nhất năm 1975.",
+      image: window.CT_IMAGES.hienLuongFlag,
+      pos: "50% 20%",
+      alt: "Kỳ đài Hiền Lương với lá cờ đỏ tung bay trên nền trời"
+    },
+    {
+      year: "1965",
+      when: "25/7/1965",
+      title: "Cả làng xuống lòng đất",
+      desc: "Vùng Vĩnh Linh hứng khoảng 560.000 tấn bom đạn. Người dân Vịnh Mốc bền bỉ đào hầm trong khoảng 600 ngày đêm với chừng 18.000 ngày công, kiến tạo nên hệ thống 2.034 m đường hầm ba tầng thông ra tận biển.",
+      image: window.CT_IMAGES.vinhMocLamps,
+      pos: "50% 50%",
+      alt: "Lòng địa đạo Vịnh Mốc hẹp, vách đất đỏ bazan"
+    },
+    {
+      year: "1972",
+      when: "1965 – 1972",
+      title: "Sự sống dưới mưa bom",
+      desc: "Trong lòng địa đạo có giếng nước ngọt, nhà hộ sinh, hội trường và những căn hầm gia đình; 17 em bé đã cất tiếng khóc chào đời tại đây. Vịnh Mốc cùng Bến đò B Tùng Luật còn giữ tuyến tiếp tế 1.150 tấn hàng ra đảo Cồn Cỏ qua 43 chuyến.",
+      image: window.CT_IMAGES.vinhMocRoom,
+      pos: "50% 50%",
+      alt: "Mô hình sinh hoạt của một gia đình trong căn hầm nhỏ địa đạo Vịnh Mốc"
+    },
+    {
+      year: "2003",
+      when: "1975 · 2003",
+      title: "Cây cầu chỉ còn một màu",
+      desc: "Sau ngày thống nhất, cầu Hiền Lương được sơn chung một màu xanh hòa bình. Cây cầu cũ bị bom đánh sập năm 1967 được phục chế nguyên mẫu dài 182,97 m và khánh thành vào ngày 18/5/2003.",
+      image: window.CT_IMAGES.hienLuongGate,
+      pos: "50% 50%",
+      alt: "Cổng cầu Hiền Lương bờ Bắc và khuôn viên cụm di tích"
+    },
+    {
+      year: "Nay",
+      when: "Hôm nay",
+      title: "Ký ức và khát vọng hòa bình",
+      desc: "Đôi bờ Hiền Lương – Bến Hải (2013) và Địa đạo Vịnh Mốc (2014) đều được xếp hạng Di tích quốc gia đặc biệt. Từ 01/7/2025, thị trấn Cửa Tùng cùng Vĩnh Giang, Hiền Thành, Kim Thạch hợp thành xã Cửa Tùng mới — cùng chung một vệt di sản và lễ thượng cờ “Thống nhất non sông” mỗi dịp 30/4.",
+      image: window.CT_IMAGES.hienLuongPark,
+      pos: "50% 50%",
+      alt: "Không gian xanh trong khuôn viên Di tích quốc gia đặc biệt Đôi bờ Hiền Lương – Bến Hải"
+    }
+  ],
+
   memories: [
     {
       id: "mem-1",

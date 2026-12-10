@@ -403,20 +403,87 @@
         "</div>";
     }
 
-    // Section 8: Milestones Rail & 4-Area Memories Grid
-    const milestonesEl = document.getElementById("home-milestones");
-    if (milestonesEl && Array.isArray(D.milestones)) {
-      milestonesEl.innerHTML = D.milestones
-        .map(function (ms) {
-          return (
-            '<div class="milestone-node">' +
-            '  <div class="milestone-node__year">' + U.escapeHtml(ms.year) + "</div>" +
-            '  <div class="milestone-node__title">' + U.escapeHtml(ms.title) + "</div>" +
-            '  <p class="milestone-node__desc">' + U.escapeHtml(ms.desc) + "</p>" +
-            "</div>"
-          );
-        })
-        .join("");
+    // Section 8: Sticky Scrollytelling History Chapters (#lich-su) & 4-Area Memories Grid
+    const chaptersEl = document.getElementById("home-history-chapters");
+    if (chaptersEl && Array.isArray(D.historyChapters) && D.historyChapters.length) {
+      const chapters = D.historyChapters;
+      chaptersEl.innerHTML =
+        '<div class="ct-chapters__media" aria-hidden="true">' +
+        '  <div class="ct-chapters__frame">' +
+        chapters
+          .map(function (ch, idx) {
+            return (
+              '<img src="' + ch.image + '" alt="' + U.escapeHtml(ch.alt || ch.title) + '" class="' + (idx === 0 ? "is-on" : "") + '" style="object-position:' + (ch.pos || "50% 50%") + '" loading="lazy" decoding="async" />'
+            );
+          })
+          .join("") +
+        '    <span class="ct-chapters__year">' + U.escapeHtml(chapters[0].year) + "</span>" +
+        '    <div class="ct-chapters__dots">' +
+        chapters
+          .map(function (ch, idx) {
+            return '<button type="button" class="ct-chapters__dot' + (idx === 0 ? " is-on" : "") + '" data-ch-dot="' + idx + '" aria-label="Mốc ' + U.escapeHtml(ch.year) + '"></button>';
+          })
+          .join("") +
+        "    </div>" +
+        "  </div>" +
+        "</div>" +
+        '<ol class="ct-chapters__list">' +
+        chapters
+          .map(function (ch, idx) {
+            return (
+              '<li class="ct-chapter' + (idx === 0 ? " is-on" : "") + '" data-year="' + U.escapeHtml(ch.year) + '">' +
+              '  <div class="ct-chapter__img"><img src="' + ch.image + '" alt="' + U.escapeHtml(ch.alt || ch.title) + '" style="object-position:' + (ch.pos || "50% 50%") + '" loading="lazy" decoding="async" /></div>' +
+              '  <span class="ct-chapter__when">' + U.escapeHtml(ch.when) + "</span>" +
+              "  <h3>" + U.escapeHtml(ch.title) + "</h3>" +
+              "  <p>" + U.escapeHtml(ch.desc) + "</p>" +
+              "</li>"
+            );
+          })
+          .join("") +
+        "</ol>";
+
+      const chapterItems = Array.prototype.slice.call(chaptersEl.querySelectorAll(".ct-chapter"));
+      const chapterImgs = Array.prototype.slice.call(chaptersEl.querySelectorAll(".ct-chapters__frame > img"));
+      const chapterDots = Array.prototype.slice.call(chaptersEl.querySelectorAll(".ct-chapters__dot"));
+      const yearLabelEl = chaptersEl.querySelector(".ct-chapters__year");
+
+      function showChapter(activeIdx) {
+        if (activeIdx < 0 || activeIdx >= chapterItems.length) return;
+        chapterItems.forEach(function (c, j) { c.classList.toggle("is-on", j === activeIdx); });
+        chapterImgs.forEach(function (im, j) { im.classList.toggle("is-on", j === activeIdx); });
+        chapterDots.forEach(function (dt, j) { dt.classList.toggle("is-on", j === activeIdx); });
+        if (yearLabelEl) yearLabelEl.textContent = chapterItems[activeIdx].dataset.year || "";
+      }
+
+      chapterItems.forEach(function (item, idx) {
+        item.addEventListener("click", function () { showChapter(idx); });
+      });
+      chapterDots.forEach(function (dot, idx) {
+        dot.addEventListener("click", function () {
+          showChapter(idx);
+          if (chapterItems[idx]) {
+            chapterItems[idx].scrollIntoView({ behavior: "smooth", block: "center" });
+          }
+        });
+      });
+
+      if ("IntersectionObserver" in window && chapterItems.length && chapterImgs.length) {
+        showChapter(0);
+        const chapterIo = new IntersectionObserver(
+          function (entries) {
+            entries.forEach(function (entry) {
+              if (entry.isIntersecting) {
+                const idx = chapterItems.indexOf(entry.target);
+                if (idx !== -1) showChapter(idx);
+              }
+            });
+          },
+          { rootMargin: "-42% 0px -42% 0px" }
+        );
+        chapterItems.forEach(function (item) { chapterIo.observe(item); });
+      } else {
+        chapterItems.forEach(function (item) { item.classList.add("is-on"); });
+      }
     }
 
     const memoriesGrid = document.getElementById("home-memories-grid");
