@@ -381,8 +381,8 @@
         "  </div>" +
         "</div>" +
         '<div class="reveal-slide-up">' +
-        '  <span class="bq-pill-eyebrow">Ẩm thực &amp; Đặc sản địa phương</span>' +
-        '  <h2 style="font-size:clamp(1.75rem, 2.9vw, 2.45rem); margin-bottom:14px">Hương vị biển và đất đỏ bazan</h2>' +
+        '  <span class="bq-pill-eyebrow eyebrow-reveal">Ẩm thực &amp; Đặc sản địa phương</span>' +
+        '  <h2 data-typewriter data-tw-speed="30" style="font-size:clamp(1.75rem, 2.9vw, 2.45rem); margin-bottom:14px">Hương vị biển và đất đỏ bazan</h2>' +
         '  <p class="muted" style="font-size:0.96rem">Từ mực câu nháy, cháo bột cá đến nước mắm nhĩ Tùng Vân làm nghề từ năm 2002 (OCOP 3 sao) và hồ tiêu trồng trên đất đỏ bazan.</p>' +
         '  <div class="food-mini-grid">' +
         foods
@@ -625,6 +625,7 @@
       U.initAccordions(faqWrap);
     }
 
+    U.initTypewriters(document);
     U.initReveals(document);
     U.attachImgFallback(document);
   }
@@ -805,10 +806,10 @@
     let markersLayer = null;
     const markerBySlug = {};
     const MAP_COLORS = {
-      "di-tich": { pin: "#C0392B", ring: "#922B21", badgeClass: "badge--cat-di-tich", bg: "#FDECEC", text: "#9B2226" },
-      "bien-sinh-thai": { pin: "#0284C7", ring: "#073B5C", badgeClass: "badge--cat-bien-sinh-thai", bg: "#E8F4FD", text: "#073B5C" },
-      "lang-chai": { pin: "#D97706", ring: "#B45309", badgeClass: "badge--cat-lang-chai", bg: "#FEF3C7", text: "#92400E" },
-      "ket-noi": { pin: "#0E9F6E", ring: "#047857", badgeClass: "badge--cat-ket-noi", bg: "#E7F8F1", text: "#065F46" }
+      "di-tich": { pin: "#C0392B", ring: "#922B21", badgeClass: "badge--cat-di-tich", bg: "#FDECEC", text: "#9B2226", border: "rgba(192, 57, 43, 0.42)", shadow: "rgba(192, 57, 43, 0.28)" },
+      "bien-sinh-thai": { pin: "#0284C7", ring: "#073B5C", badgeClass: "badge--cat-bien-sinh-thai", bg: "#E8F4FD", text: "#073B5C", border: "rgba(2, 132, 199, 0.42)", shadow: "rgba(2, 132, 199, 0.28)" },
+      "lang-chai": { pin: "#D97706", ring: "#B45309", badgeClass: "badge--cat-lang-chai", bg: "#FEF3C7", text: "#92400E", border: "rgba(217, 119, 6, 0.45)", shadow: "rgba(217, 119, 6, 0.28)" },
+      "ket-noi": { pin: "#0E9F6E", ring: "#047857", badgeClass: "badge--cat-ket-noi", bg: "#E7F8F1", text: "#065F46", border: "rgba(14, 159, 110, 0.42)", shadow: "rgba(14, 159, 110, 0.28)" }
     };
 
     function getCatStyle(cat) {
@@ -845,7 +846,7 @@
         .map(function (d) {
           const cfg = getCatStyle(d.category);
           return (
-            '<div class="stay-line" data-fly="' + d.slug + '" style="cursor:pointer; padding:14px 8px">' +
+            '<div class="map-point-card" data-fly="' + d.slug + '" style="--pt-color:' + cfg.pin + '; --pt-border:' + cfg.border + '; --pt-bg:' + cfg.bg + '; --pt-shadow:' + cfg.shadow + '">' +
             '  <div style="flex:1; min-width:0">' +
             '    <div style="display:flex; justify-content:space-between; gap:8px; align-items:center">' +
             '      <strong style="color:var(--ink); display:inline-flex; align-items:center; gap:8px"><span class="map-cat-dot" style="background:' + cfg.pin + '"></span>' + U.escapeHtml(d.shortName) + "</strong>" +
@@ -865,6 +866,8 @@
       mapListEl.querySelectorAll("[data-fly]").forEach(function (row) {
         row.addEventListener("click", function (e) {
           if (e.target.closest("a")) return;
+          mapListEl.querySelectorAll(".map-point-card").forEach(function (c) { c.classList.remove("is-selected"); });
+          row.classList.add("is-selected");
           const slug = row.dataset.fly;
           const d = D.destinations.find(function (x) { return x.slug === slug; });
           const marker = markerBySlug[slug];
@@ -885,7 +888,7 @@
         const marker = window.L.marker(d.coords, { icon: createPinIcon(d.category) }).addTo(markersLayer);
         markerBySlug[d.slug] = marker;
         marker.bindPopup(
-          '<div style="min-width:210px">' +
+          '<div style="min-width:210px; border-left:3px solid ' + cfg.pin + '; padding-left:10px">' +
           '  <div style="display:inline-block; padding:2px 9px; border-radius:999px; font-size:11px; font-weight:700; margin-bottom:6px; background:' + cfg.bg + "; color:" + cfg.text + '">' + U.escapeHtml(d.categoryLabel) + "</div>" +
           '  <div><strong style="color:#0C2D48">' + U.escapeHtml(d.shortName) + "</strong></div>" +
           '  <div style="font-size:12px; color:#54657A; margin:4px 0">' + U.escapeHtml(d.rank) + "</div>" +
@@ -900,9 +903,27 @@
       try {
         const isHome = document.body.dataset.page === "home";
         leafletMap = window.L.map(mapEl, { scrollWheelZoom: !isHome }).setView([17.042, 107.095], 12);
-        window.L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
-          attribution: "&copy; OpenStreetMap contributors"
-        }).addTo(leafletMap);
+        let baseLayerAdded = false;
+        if (typeof window.L.maplibreGL === "function") {
+          try {
+            window.L.maplibreGL({
+              style: "https://tiles.openfreemap.org/styles/liberty",
+              attributionControl: false
+            }).addTo(leafletMap);
+            leafletMap.attributionControl.addAttribution(
+              '&copy; <a href="https://openfreemap.org" target="_blank" rel="noopener">OpenFreeMap</a> &copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>'
+            );
+            baseLayerAdded = true;
+          } catch (_glErr) {
+            baseLayerAdded = false;
+          }
+        }
+        if (!baseLayerAdded) {
+          window.L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
+            maxZoom: 19,
+            attribution: "&copy; OpenStreetMap contributors"
+          }).addTo(leafletMap);
+        }
         markersLayer = window.L.layerGroup().addTo(leafletMap);
         updateLeafletMarkers();
       } catch (err) {

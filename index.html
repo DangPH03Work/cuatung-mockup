@@ -4,6 +4,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="robots" content="noindex, nofollow" />
+  <meta name="referrer" content="origin" />
   <title>Cửa Tùng · Du lịch, văn hóa, lịch sử | UBND xã Cửa Tùng, Quảng Trị</title>
   <meta name="description" content="Trang thông tin du lịch xã Cửa Tùng, tỉnh Quảng Trị: bãi biển Cửa Tùng, địa đạo Vịnh Mốc, bờ Bắc cầu Hiền Lương, lịch trình gợi ý, bản đồ, ảnh 360°, video và dịch vụ địa phương." />
   <meta property="og:image" content="assets/img/cua-tung-beach-1280.webp" />
@@ -13,6 +14,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800;900&family=Dancing+Script:wght@600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/maplibre-gl@4.7.1/dist/maplibre-gl.css" />
   <link rel="stylesheet" href="assets/css/styles.css" />
 </head>
 <body data-page="home">
@@ -21,25 +23,25 @@
   <section class="bq-hero">
     <img class="bq-hero__bg" src="assets/img/cua-tung-beach-2400.webp" alt="Vòng cung Bãi biển Cửa Tùng, tỉnh Quảng Trị" />
     <div class="bq-hero__overlay"></div>
-    <div class="container bq-hero__inner animate-fadeInUp">
-      <div class="bq-hero-badge">
+    <div class="container bq-hero__inner">
+      <div class="bq-hero-badge hero-seq" style="--hd:0.06s">
         <span class="bq-hero-badge__star" aria-hidden="true"><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></span>
         <span>Xã Cửa Tùng · Tỉnh Quảng Trị · Hướng tới Năm Du lịch quốc gia 2027</span>
       </div>
       <h1>
-        <span class="bq-hero-cursive">Khám phá Cửa Tùng</span>
-        <span class="bq-hero-upper">Du lịch, văn hóa và lịch sử</span>
+        <span class="bq-hero-cursive" data-typewriter data-tw-immediate="1" data-tw-speed="52" data-tw-delay="120">Khám phá Cửa Tùng</span>
+        <span class="bq-hero-upper is-typing-loop" data-typewriter-loop="Du lịch, văn hóa và lịch sử|Nơi Bến Hải gặp Biển Đông|Hướng tới Năm Du lịch 2027" data-tw-delay="1050">Du lịch, văn hóa và lịch sử</span>
       </h1>
-      <p class="bq-hero__lead">
+      <p class="bq-hero__lead hero-seq" style="--hd:0.54s">
         Bãi tắm từng được gọi là "nữ hoàng của các bãi tắm", làng hầm Vịnh Mốc dưới lòng đất và bờ Bắc cầu Hiền Lương: ba trải nghiệm trong một xã, cách Đông Hà chừng 30 km.
       </p>
-      <div style="padding-top:4px; padding-bottom:6px">
+      <div class="hero-seq" style="--hd:0.68s; padding-top:4px; padding-bottom:6px">
         <a class="bq-cta-pill" href="diem-den.html">
           <span>Khám phá điểm đến</span>
           <span class="bq-cta-pill__arrow" aria-hidden="true">→</span>
         </a>
       </div>
-      <nav class="bq-quick-bar" aria-label="Lối tắt khám phá">
+      <nav class="bq-quick-bar hero-seq" style="--hd:0.82s" aria-label="Lối tắt khám phá">
         <a class="bq-quick-item" href="diem-den.html">
           <svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m16.24 7.76-1.8 5.41-5.41 1.8 1.8-5.41z"/></svg>
           <span>Điểm đến di sản</span>
@@ -57,7 +59,7 @@
           <span>Hành trình gợi ý</span>
         </a>
       </nav>
-      <aside class="bq-weather-bar" id="home-weather-strip" aria-label="Thời tiết và trạng thái bãi tắm Cửa Tùng"></aside>
+      <aside class="bq-weather-bar hero-seq" style="--hd:0.96s" id="home-weather-strip" aria-label="Thời tiết và trạng thái bãi tắm Cửa Tùng"></aside>
     </div>
   </section>
 
@@ -66,22 +68,22 @@
     <div class="bq-orb bq-orb--azure" style="top:40px; left:-60px"></div>
     <div class="container">
       <div class="section-head section-head--center reveal-slide-up">
-        <span class="bq-pill-eyebrow">Từ ngày 01/7/2025 · Xã Cửa Tùng mới</span>
-        <h2>Một xã mới, bốn vùng đất cũ</h2>
+        <span class="bq-pill-eyebrow eyebrow-reveal">Từ ngày 01/7/2025 · Xã Cửa Tùng mới</span>
+        <h2 data-typewriter data-tw-speed="30">Một xã mới, bốn vùng đất cũ</h2>
         <p>Thị trấn Cửa Tùng cùng các xã Vĩnh Giang, Hiền Thành và Kim Thạch hợp thành xã Cửa Tùng mới, nối liền bờ Bắc sông Bến Hải ra Biển Đông.</p>
       </div>
       <div class="bq-pillars-grid reveal-stagger" id="home-pillars"></div>
       <div class="bq-stat-band reveal-slide-up">
         <div>
-          <div class="stat-num">59,83 km²</div>
+          <div class="stat-num" data-count-to="59.83" data-count-decimals="2" data-count-suffix=" km²">59,83 km²</div>
           <div class="stat-cap">Diện tích tự nhiên toàn xã</div>
         </div>
         <div>
-          <div class="stat-num">29.398</div>
+          <div class="stat-num" data-count-to="29398" data-count-sep=".">29.398</div>
           <div class="stat-cap">Quy mô dân số bốn vùng đất</div>
         </div>
         <div>
-          <div class="stat-num">02 QGĐB</div>
+          <div class="stat-num" data-count-to="2" data-count-pad="2" data-count-suffix=" QGĐB">02 QGĐB</div>
           <div class="stat-cap">Địa đạo Vịnh Mốc &amp; Đôi bờ Hiền Lương</div>
         </div>
       </div>
@@ -94,8 +96,8 @@
     <div class="container">
       <div class="section-head reveal-slide-up">
         <div>
-          <div class="eyebrow">Tham quan ảo &amp; Phóng sự thực tế</div>
-          <h2>Nhìn quanh Cửa Tùng qua ảnh 360°</h2>
+          <div class="eyebrow eyebrow-reveal">Tham quan ảo &amp; Phóng sự thực tế</div>
+          <h2 data-typewriter data-tw-speed="30">Nhìn quanh Cửa Tùng qua ảnh 360°</h2>
           <p>Kéo chuột hoặc vuốt ngang để quan sát đủ 6 góc cảnh, phóng to, mở toàn màn hình hoặc xem 3 phóng sự truyền hình.</p>
         </div>
         <a class="btn btn-sand" href="ban-do-vr360.html#vr360">Mở trang chuyên biệt</a>
@@ -110,8 +112,8 @@
     <div class="container">
       <div class="section-head reveal-slide-up">
         <div>
-          <div class="eyebrow">Di tích &amp; Danh thắng</div>
-          <h2>Biển, mũi đá và hai di tích quốc gia đặc biệt</h2>
+          <div class="eyebrow eyebrow-reveal">Di tích &amp; Danh thắng</div>
+          <h2 data-typewriter data-tw-speed="30">Biển, mũi đá và hai di tích quốc gia đặc biệt</h2>
           <p>Từ điểm này sang điểm khác trong xã Cửa Tùng chỉ mất vài phút đến nửa giờ đi xe.</p>
         </div>
         <a class="text-link" href="diem-den.html">Xem tất cả 8 điểm đến →</a>
@@ -125,8 +127,8 @@
     <div class="container">
       <div class="section-head reveal-slide-up">
         <div>
-          <div class="eyebrow">Bản đồ du lịch</div>
-          <h2>Mọi điểm đến trong 15 km</h2>
+          <div class="eyebrow eyebrow-reveal">Bản đồ du lịch</div>
+          <h2 data-typewriter data-tw-speed="30">Mọi điểm đến trong 15 km</h2>
           <p>Hồ Xá (QL1A) cách 10–15 km · Đông Hà 30–35 km · Đặc khu Cồn Cỏ 28 km (15 hải lý) · Sân bay Đồng Hới 60–70 km · Huế 100–110 km.</p>
         </div>
         <button class="btn btn-basalt no-print" id="ct-print-map-btn" type="button">In / Lưu bản đồ PDF</button>
@@ -145,7 +147,7 @@
 
       <div class="map-split-grid">
         <div class="map-shell" id="ct-leaflet-map"></div>
-        <div id="ct-map-points-list" style="background:#FFFFFF; border-radius:var(--radius-card); border:1px solid var(--hairline); box-shadow:var(--shadow-card); padding:10px 14px; display:flex; flex-direction:column; max-height:460px; overflow-y:auto"></div>
+        <div id="ct-map-points-list" class="map-points-list"></div>
       </div>
     </div>
   </section>
@@ -156,8 +158,8 @@
     <div class="container">
       <div class="section-head reveal-slide-up">
         <div>
-          <div class="eyebrow">Nghỉ dưỡng gần biển</div>
-          <h2>Lưu trú &amp; Homestay địa phương</h2>
+          <div class="eyebrow eyebrow-reveal">Nghỉ dưỡng gần biển</div>
+          <h2 data-typewriter data-tw-speed="30">Lưu trú &amp; Homestay địa phương</h2>
           <p>Khoảng cách thực tới bãi tắm Cửa Tùng cùng chỉ đường và đầu mối hỗ trợ kết nối của Trung tâm Dịch vụ tổng hợp xã.</p>
         </div>
         <a class="text-link" href="dich-vu.html">Xem tất cả chỗ nghỉ →</a>
@@ -177,8 +179,8 @@
   <section class="section reveal-fade">
     <div class="container">
       <div class="section-head section-head--center reveal-slide-up">
-        <div class="eyebrow">Hành trình trải nghiệm</div>
-        <h2>Nửa ngày, một ngày hay chậm hơn</h2>
+        <div class="eyebrow eyebrow-reveal">Hành trình trải nghiệm</div>
+        <h2 data-typewriter data-tw-speed="30">Nửa ngày, một ngày hay chậm hơn</h2>
         <p>Những cách đi Cửa Tùng tính từ Đông Hà, nối từ cầu Hiền Lương tới địa đạo Vịnh Mốc và bờ biển.</p>
         <div class="carousel-nav" style="margin-top:14px">
           <button class="icon-btn" id="it-prev" type="button" aria-label="Lịch trình trước">←</button>
@@ -195,8 +197,8 @@
     <div class="bq-orb bq-orb--azure" style="top:20px; left:50%; transform:translateX(-50%)"></div>
     <div class="container">
       <div class="section-head section-head--center reveal-slide-up">
-        <div class="eyebrow">Cẩm nang bốn mùa &amp; Kết nối vùng</div>
-        <h2>Đi Cửa Tùng mùa nào &amp; Đường kết nối</h2>
+        <div class="eyebrow eyebrow-reveal">Cẩm nang bốn mùa &amp; Kết nối vùng</div>
+        <h2 data-typewriter data-tw-speed="30">Đi Cửa Tùng mùa nào &amp; Đường kết nối</h2>
         <p>Chọn từng tháng để xem điều kiện sóng biển, lễ hội theo mùa và khoảng cách từ trung tâm xã tới các cửa ngõ Quảng Trị.</p>
       </div>
       <div class="bq-explorer-card reveal-slide-up">
@@ -211,8 +213,8 @@
   <section class="section reveal-fade">
     <div class="container">
       <div class="section-head section-head--center reveal-slide-up">
-        <div class="eyebrow">Góc ảnh thực tế</div>
-        <h2>Khám phá Cửa Tùng qua từng khoảnh khắc</h2>
+        <div class="eyebrow eyebrow-reveal">Góc ảnh thực tế</div>
+        <h2 data-typewriter data-tw-speed="30">Khám phá Cửa Tùng qua từng khoảnh khắc</h2>
         <p>Bấm vào từng bức ảnh để xem kích thước lớn kèm chú thích địa danh.</p>
         <a class="text-link" href="thu-vien.html" style="margin-top:8px">Mở thư viện ảnh, video &amp; âm thanh →</a>
       </div>
@@ -225,8 +227,8 @@
     <div class="container">
       <div class="section-head reveal-slide-up">
         <div>
-          <div class="eyebrow">Ký ức bốn vùng đất &amp; Tin tức</div>
-          <h2>Dòng chảy lịch sử &amp; Nhịp sống Cửa Tùng</h2>
+          <div class="eyebrow eyebrow-reveal">Ký ức bốn vùng đất &amp; Tin tức</div>
+          <h2 data-typewriter data-tw-speed="30">Dòng chảy lịch sử &amp; Nhịp sống Cửa Tùng</h2>
           <p>Các mốc dấu ấn từ đầu thế kỷ XX đến hôm nay, cùng tin địa phương, lịch lễ hội và lưu ý bãi biển.</p>
         </div>
         <div style="display:flex; gap:14px; flex-wrap:wrap">
@@ -244,8 +246,8 @@
   <section class="section reveal-fade">
     <div class="container">
       <div class="section-head section-head--center reveal-slide-up">
-        <div class="eyebrow">Tiếng nói lịch sử</div>
-        <h2>Những lát cắt ký ức bên dòng Bến Hải</h2>
+        <div class="eyebrow eyebrow-reveal">Tiếng nói lịch sử</div>
+        <h2 data-typewriter data-tw-speed="30">Những lát cắt ký ức bên dòng Bến Hải</h2>
       </div>
       <div id="home-quote-slider"></div>
     </div>
@@ -255,8 +257,8 @@
   <section class="section section--surface reveal-fade">
     <div class="container">
       <div class="section-head section-head--center reveal-slide-up">
-        <div class="eyebrow">Hỗ trợ du khách</div>
-        <h2>Câu hỏi thường gặp</h2>
+        <div class="eyebrow eyebrow-reveal">Hỗ trợ du khách</div>
+        <h2 data-typewriter data-tw-speed="30">Câu hỏi thường gặp</h2>
         <p>Những câu hỏi ngắn gọn trước khi đến tham quan địa đạo Vịnh Mốc, cầu Hiền Lương và bãi biển Cửa Tùng.</p>
       </div>
       <div class="accordion bq-faq-list" id="home-faqs"></div>
@@ -268,7 +270,7 @@
     <div class="bq-orb bq-orb--gold" style="top:-60px; right:10%; opacity:0.6"></div>
     <div class="bq-orb bq-orb--azure" style="bottom:-80px; left:8%; opacity:0.8"></div>
     <div class="container">
-      <div class="eyebrow" style="color:var(--sand)">Hẹn gặp bạn ở Quảng Trị</div>
+      <div class="eyebrow eyebrow-reveal" style="color:var(--sand)">Hẹn gặp bạn ở Quảng Trị</div>
       <h2>
         Hẹn gặp bạn ở<br />
         <span class="text-gradient-gold">Cửa Tùng</span>
@@ -282,6 +284,8 @@
   </section>
 
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@maplibre/maplibre-gl-leaflet@0.1.4/leaflet-maplibre-gl.min.js"></script>
   <script src="assets/js/data.js"></script>
   <script src="assets/js/layout.js"></script>
   <script src="assets/js/pages.js"></script>

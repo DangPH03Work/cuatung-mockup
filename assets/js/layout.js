@@ -340,8 +340,197 @@
       "</div>";
     document.body.appendChild(footer);
 
+    function runTypewriter(el, liveEl, caretEl, text, speed, delay) {
+      let idx = 0;
+      function step() {
+        idx += 1;
+        liveEl.textContent = text.slice(0, idx);
+        if (idx < text.length) {
+          setTimeout(step, speed);
+        } else if (caretEl) {
+          caretEl.classList.add("is-done");
+        }
+      }
+      setTimeout(step, Math.max(0, delay || 0));
+    }
+
+    function runTypewriterLoop(liveEl, phrases, delay) {
+      let phraseIndex = 0;
+      let charIndex = 0;
+      let deleting = false;
+      function tick() {
+        const current = phrases[phraseIndex] || "";
+        if (!deleting) {
+          charIndex += 1;
+          liveEl.textContent = current.slice(0, charIndex);
+          if (charIndex >= current.length) {
+            deleting = true;
+            setTimeout(tick, 2400);
+          } else {
+            setTimeout(tick, 46);
+          }
+        } else {
+          charIndex -= 1;
+          liveEl.textContent = current.slice(0, Math.max(0, charIndex));
+          if (charIndex <= 0) {
+            deleting = false;
+            phraseIndex = (phraseIndex + 1) % phrases.length;
+            setTimeout(tick, 320);
+          } else {
+            setTimeout(tick, 24);
+          }
+        }
+      }
+      setTimeout(tick, Math.max(0, delay || 0));
+    }
+
+    function initTypewriters(root) {
+      const scope = root || document;
+      const reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      const pendingTargets = [];
+
+      scope.querySelectorAll("[data-typewriter]").forEach(function (el) {
+        if (el.dataset.twInit) return;
+        el.dataset.twInit = "1";
+        const raw = el.textContent.replace(/\s+/g, " ").trim();
+        if (!raw) return;
+        el.setAttribute("aria-label", raw);
+
+        if (reduced) {
+          el.textContent = raw;
+          return;
+        }
+
+        const speed = parseInt(el.dataset.twSpeed, 10) || 32;
+        const delay = parseInt(el.dataset.twDelay, 10) || 0;
+        const immediate = el.dataset.twImmediate === "1";
+
+        el.innerHTML =
+          '<span class="tw-wrap" aria-hidden="true">' +
+          '<span class="tw-ghost">' + escapeHtml(raw) + "</span>" +
+          '<span class="tw-overlay"><span class="tw-live"></span><span class="tw-caret"></span></span>' +
+          "</span>";
+
+        const liveEl = el.querySelector(".tw-live");
+        const caretEl = el.querySelector(".tw-caret");
+
+        if (immediate || !("IntersectionObserver" in window)) {
+          runTypewriter(el, liveEl, caretEl, raw, speed, delay);
+        } else {
+          el._twStart = function () {
+            if (el.dataset.twStarted) return;
+            el.dataset.twStarted = "1";
+            runTypewriter(el, liveEl, caretEl, raw, speed, delay);
+          };
+          pendingTargets.push(el);
+        }
+      });
+
+      scope.querySelectorAll("[data-typewriter-loop]").forEach(function (el) {
+        if (el.dataset.twLoopInit) return;
+        el.dataset.twLoopInit = "1";
+        const phrases = (el.getAttribute("data-typewriter-loop") || "")
+          .split("|")
+          .map(function (s) { return s.trim(); })
+          .filter(Boolean);
+        if (!phrases.length) return;
+        el.setAttribute("aria-label", phrases[0]);
+
+        if (reduced) {
+          el.textContent = phrases[0];
+          return;
+        }
+
+        const delay = parseInt(el.dataset.twDelay, 10) || 0;
+        el.innerHTML =
+          '<span class="tw-live" aria-hidden="true"></span>' +
+          '<span class="tw-caret tw-caret--gold" aria-hidden="true"></span>';
+        const liveEl = el.querySelector(".tw-live");
+        runTypewriterLoop(liveEl, phrases, delay);
+      });
+
+      if (pendingTargets.length && "IntersectionObserver" in window) {
+        const io = new IntersectionObserver(
+          function (entries) {
+            entries.forEach(function (entry) {
+              if (!entry.isIntersecting) return;
+              const target = entry.target;
+              if (typeof target._twStart === "function") {
+                target._twStart();
+              }
+              io.unobserve(target);
+            });
+          },
+          { threshold: 0.25, rootMargin: "0px 0px -30px 0px" }
+        );
+        pendingTargets.forEach(function (el) {
+          io.observe(el);
+        });
+      }
+    }
+
+    function formatCountValue(val, el) {
+      const decimals = Number(el.dataset.countDecimals || 0);
+      const sep = el.dataset.countSep || "";
+      const pad = Number(el.dataset.countPad || 0);
+      const suffix = el.dataset.countSuffix || "";
+      let str = decimals > 0 ? val.toFixed(decimals).replace(".", ",") : String(Math.round(val));
+      if (sep && decimals === 0) {
+        str = str.replace(/\B(?=(\d{3})+(?!\d))/g, sep);
+      }
+      if (pad > 0 && str.length < pad) {
+        str = "0".repeat(pad - str.length) + str;
+      }
+      return str + suffix;
+    }
+
+    function initCountUps(root) {
+      const els = Array.from((root || document).querySelectorAll("[data-count-to]")).filter(function (el) {
+        return !el.dataset.countBound;
+      });
+      if (!els.length) return;
+      const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      const runCount = function (el) {
+        const target = Number(el.dataset.countTo);
+        if (Number.isNaN(target)) return;
+        if (reduced || !window.requestAnimationFrame) {
+          el.textContent = formatCountValue(target, el);
+          return;
+        }
+        const start = performance.now();
+        const duration = 1100;
+        const step = function (now) {
+          const p = Math.min(1, (now - start) / duration);
+          const eased = 1 - Math.pow(1 - p, 3);
+          el.textContent = formatCountValue(target * eased, el);
+          if (p < 1) requestAnimationFrame(step);
+          else el.textContent = formatCountValue(target, el);
+        };
+        requestAnimationFrame(step);
+      };
+      if (!("IntersectionObserver" in window) || reduced) {
+        els.forEach(function (el) {
+          el.dataset.countBound = "1";
+          runCount(el);
+        });
+        return;
+      }
+      const io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            runCount(entry.target);
+            io.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.25 });
+      els.forEach(function (el) {
+        el.dataset.countBound = "1";
+        io.observe(el);
+      });
+    }
+
     function initReveals(root) {
-      const selector = ".reveal, .reveal-fade, .reveal-slide-up, .reveal-blur, .reveal-stagger";
+      const selector = ".reveal, .reveal-fade, .reveal-slide-up, .reveal-blur, .reveal-stagger, .eyebrow-reveal";
       const els = Array.from((root || document).querySelectorAll(selector)).filter(function (el) {
         return !el.dataset.revealBound;
       });
@@ -372,6 +561,8 @@
       escapeHtml: escapeHtml,
       attachImgFallback: attachImgFallback,
       initReveals: initReveals,
+      initTypewriters: initTypewriters,
+      initTextAnimations: initTypewriters,
       openSearchWithQuery: function (q) {
         searchModal.classList.add("is-open");
         searchInput.value = q || "";
@@ -432,6 +623,8 @@
     };
 
     attachImgFallback(document);
+    initTypewriters(document);
+    initCountUps(document);
     initReveals(document);
   }
 

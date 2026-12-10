@@ -4,6 +4,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="robots" content="noindex, nofollow" />
+  <meta name="referrer" content="origin" />
   <meta property="og:image" content="assets/img/cua-tung-beach-1280.webp" />
   <link rel="icon" href="assets/icons/mark.svg" type="image/svg+xml" />
   <title>Bản đồ &amp; Ảnh 360° – Du lịch xã Cửa Tùng</title>
@@ -11,6 +12,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800;900&family=Dancing+Script:wght@600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/maplibre-gl@4.7.1/dist/maplibre-gl.css" />
   <link rel="stylesheet" href="assets/css/styles.css" />
 </head>
 <body data-page="ban-do-vr360">
@@ -49,7 +51,7 @@
 
       <div class="map-split-grid">
         <div class="map-shell" id="ct-leaflet-map"></div>
-        <div id="ct-map-points-list" style="display:flex; flex-direction:column; gap:12px; max-height:460px; overflow-y:auto"></div>
+        <div id="ct-map-points-list" class="map-points-list"></div>
       </div>
     </div>
   </section>
@@ -68,6 +70,8 @@
   </section>
 
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@maplibre/maplibre-gl-leaflet@0.1.4/leaflet-maplibre-gl.min.js"></script>
   <script src="assets/js/data.js"></script>
   <script src="assets/js/layout.js"></script>
   <script src="assets/js/pages.js"></script>
